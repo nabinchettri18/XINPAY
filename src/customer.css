@@ -327,10 +327,13 @@
 .xp-shell .xp-eyebrow{color:#61738a!important}
 .xp-shell .xp-nav{color:#b8c8dc!important}.xp-shell .xp-nav.active{color:#fff!important}
 .xp-shell .xp-info-banner{display:flex;align-items:center;gap:10px;background:#eaf2ff!important;border:1px solid #c9dcff!important;color:#1d4ed8!important;border-radius:12px;padding:12px 14px;margin:0 0 16px}
+.xp-shell .xp-info-banner.active,.xp-shell .xp-info-banner.success{background:#ecfdf3!important;border-color:#a7f3d0!important;color:#047857!important}
+.xp-shell .xp-info-banner.pending{background:#fff7ed!important;border-color:#fed7aa!important;color:#c2410c!important}
+.xp-shell .xp-info-banner.danger{background:#fff1f2!important;border-color:#fecdd3!important;color:#be123c!important}
 .xp-shell .xp-info-banner>div{display:flex;align-items:center;gap:8px;flex:1;min-width:0;flex-wrap:wrap}
-.xp-shell .xp-info-banner strong{color:#1d4ed8!important;font-size:12px}
-.xp-shell .xp-info-banner .xp-banner-status{font-size:12px;font-weight:800;color:#1d4ed8!important}
-.xp-shell .xp-info-banner button{width:30px;height:30px;display:grid;place-items:center;background:#fff!important;color:#1d4ed8!important;border:1px solid #c9dcff!important;border-radius:8px;flex-shrink:0}
+.xp-shell .xp-info-banner strong{color:inherit!important;font-size:12px}
+.xp-shell .xp-info-banner .xp-banner-status{font-size:12px;font-weight:800;color:inherit!important}
+.xp-shell .xp-info-banner button{width:30px;height:30px;display:grid;place-items:center;background:#fff!important;color:inherit!important;border:1px solid currentColor!important;border-radius:8px;flex-shrink:0;opacity:.7}
 .xp-subscription-overview-redesign{overflow:hidden}
 .xp-subscription-hero-copy{align-items:flex-start;flex-wrap:wrap}
 .xp-subscription-hero-copy>div:last-child{flex:1;min-width:160px}
