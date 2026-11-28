@@ -750,3 +750,9 @@
 .xp-review-footer{display:flex;align-items:flex-start;gap:10px;color:#64748b;font-size:13px;line-height:1.6;margin-top:18px}.xp-review-footer svg{color:#2563eb;flex-shrink:0;margin-top:2px}
 .xp-activation-complete{max-width:680px;margin:24px auto;padding:28px;text-align:center}.xp-activation-complete-icon{background:#ecfdf3;color:#047857;border-color:#a7f3d0;margin:0 auto 14px}.xp-activation-complete h2{margin:8px 0;color:#17243b}.xp-activation-complete p{max-width:520px;margin:0 auto;color:#64748b;line-height:1.7}.xp-activation-complete .xp-review-details{text-align:left}.xp-activation-complete .xp-primary{width:100%;max-width:340px;margin:12px auto 0}
 @media(max-width:600px){.xp-review-notice{margin:10px 0;padding:20px;border-radius:18px}.xp-review-status{align-items:flex-start}.xp-review-status span:last-child{width:100%;margin-left:20px}.xp-review-message{padding:15px}.xp-review-details{grid-template-columns:1fr 1fr}}
+
+/* Explicit green treatment for approved panel status */
+.xp-shell .xp-info-banner.active,.xp-shell .xp-info-banner.success{background:#ecfdf3!important;border-color:#a7f3d0!important;color:#047857!important}
+.xp-shell .xp-info-banner.active>svg,.xp-shell .xp-info-banner.success>svg{color:#047857!important}
+.xp-shell .xp-info-banner.active strong,.xp-shell .xp-info-banner.active .xp-banner-status,.xp-shell .xp-info-banner.success strong,.xp-shell .xp-info-banner.success .xp-banner-status{color:#047857!important}
+.xp-shell .xp-banner-status.success{color:#047857!important}
