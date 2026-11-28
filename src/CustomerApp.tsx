@@ -69,6 +69,13 @@ export default function CustomerApp() {
   const [withdrawAmount,setWithdrawAmount] = useState("");
   const [withdrawMethod,setWithdrawMethod] = useState("UPI");
   const [withdrawDestination,setWithdrawDestination] = useState("");
+  const [selectedPayoutAccountId,setSelectedPayoutAccountId]=useState("");
+  const [addAccountOpen,setAddAccountOpen]=useState(false);
+  const [accountRows,setAccountRows]=useState<any[]>([]);
+  const [accountForm,setAccountForm]=useState({holder:"",bank:"",number:"",confirm:"",ifsc:"",type:"Savings",branch:"",upi:""});
+  const [accountQr,setAccountQr]=useState<File|null>(null);
+  const [accountSubmitting,setAccountSubmitting]=useState(false);
+  const [accountError,setAccountError]=useState("");
   const [supportCategory,setSupportCategory]=useState("transaction");const [supportSubject,setSupportSubject]=useState("");const [supportMessage,setSupportMessage]=useState("");const [supportReference,setSupportReference]=useState("");const [supportBusy,setSupportBusy]=useState(false);const [supportSent,setSupportSent]=useState(false);const [supportError,setSupportError]=useState("");
   const [paymentConfig,setPaymentConfig] = useState<PaymentConfig>({upiId:"",beneficiary:"",instructions:"",enabled:false,cryptoEnabled:false,cryptoAsset:"USDT",cryptoNetwork:"TRON (TRC20)",cryptoWalletAddress:"",cryptoMemo:"",cryptoInstructions:""});
   useEffect(()=>{const refresh=()=>loadPaymentConfig().then(setPaymentConfig);refresh();return subscribePaymentConfig(refresh)},[]);
