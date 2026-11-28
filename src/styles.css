@@ -207,3 +207,21 @@ footer{color:#718096!important}
 
 /* Admin support inbox */
 .ticket-filter,.support-ticket-actions select{padding:10px 12px;border:1px solid #d9e2ed;border-radius:10px;background:#fff;color:#26364a;font:inherit;min-height:40px}.ticket-counts{display:flex;gap:10px;flex-wrap:wrap;padding:14px 0}.ticket-counts span{background:#f2f6fc;border:1px solid #e1e8f1;border-radius:999px;padding:7px 12px;color:#52657b;font-size:13px}.ticket-counts strong{color:#15253a}.support-ticket-list{display:grid;gap:14px}.support-ticket-card{border:1px solid #dce5ef;background:#fff;border-radius:16px;padding:16px;display:grid;gap:12px}.support-ticket-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.support-ticket-head strong{display:block;font-size:16px;color:#192b41}.support-ticket-head small{display:block;color:#718197;margin-top:5px}.support-ticket-meta{display:flex;flex-wrap:wrap;gap:8px;font-size:12px;color:#65778d}.support-ticket-meta span{background:#f3f6fb;padding:5px 8px;border-radius:7px}.support-ticket-message{margin:0;white-space:pre-wrap;line-height:1.55;color:#33465d;background:#f8fafd;padding:12px;border-radius:10px}.support-ticket-reply{border-left:3px solid #3b82f6;background:#eff6ff;padding:10px 12px;border-radius:8px;color:#27476f}.support-ticket-reply p{margin:6px 0;white-space:pre-wrap}.support-ticket-reply small{color:#657f9f}.support-ticket-label{display:grid;gap:7px;color:#34465d;font-size:13px;font-weight:600}.support-ticket-label textarea{width:100%;border:1px solid #d8e1ed;border-radius:10px;padding:11px;background:#fff;color:#26364a;font:inherit;resize:vertical}.support-ticket-actions{display:flex;justify-content:flex-end;gap:10px;align-items:center;flex-wrap:wrap}.support-ticket-actions select{min-width:140px}@media(max-width:640px){.support-ticket-card{padding:13px}.support-ticket-head{flex-direction:column}.ticket-counts{gap:6px}.support-ticket-actions{justify-content:stretch}.support-ticket-actions>*{flex:1}}
+
+/* Admin review for customer payout accounts */
+.account-review-panel{padding:22px}
+.account-review-counts{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 18px}
+.account-review-counts span{font-size:12px;font-weight:700;color:#475569;background:#f1f5f9;padding:8px 12px;border-radius:999px}
+.account-review-list{display:grid;gap:14px}
+.account-review-card{border:1px solid #e2e8f0;border-radius:16px;padding:16px;background:#fff}
+.account-review-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.account-review-card-head>div{display:flex;flex-direction:column;gap:5px}.account-review-card-head strong{color:#17243b;font-size:15px}.account-review-card-head small{color:#64748b;font-size:12px}
+.account-review-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:15px 0}
+.account-review-detail-grid>div{padding:11px;background:#f8fafc;border-radius:10px;display:flex;flex-direction:column;gap:5px;min-width:0}
+.account-review-detail-grid small{color:#64748b;font-size:11px}.account-review-detail-grid strong{font-size:13px;color:#17243b;overflow-wrap:anywhere}
+.account-review-qr{display:flex;align-items:center;gap:10px;color:#2563eb;font-size:12px;margin:10px 0}.account-review-qr img{width:76px;height:76px;object-fit:contain;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:4px}
+.account-review-note{color:#b91c1c;font-size:12px}
+.account-review-note-field{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700;color:#475569}.account-review-note-field textarea{border:1px solid #dbe3ee;border-radius:10px;padding:10px;resize:vertical}
+.account-review-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:12px}.account-review-actions .reject{color:#b91c1c}
+.pill.approved{background:#ecfdf3;color:#047857}.pill.rejected{background:#fef2f2;color:#b91c1c}.pill.pending{background:#fff7ed;color:#c2410c}
+@media(max-width:640px){.account-review-panel{padding:14px}.account-review-card{padding:12px}.account-review-detail-grid{grid-template-columns:1fr}.account-review-actions{display:grid;grid-template-columns:1fr 1fr}}
