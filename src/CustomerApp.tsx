@@ -244,12 +244,12 @@ function CustomerAuth(){
   const url=next==="signup"?(referral?"/signup?ref="+encodeURIComponent(referral):"/signup"):"/login";
   window.history.pushState({}, "", url);
  }
- async function resendConfirmation(){setResendBusy(true);try{const {error}=await supabase.auth.resend({type:"signup",email:email.trim(),options:{emailRedirectTo:window.location.origin+"/login?confirmed=1"}});if(error)throw error;setMessageTone("success");setMessage("Confirmation email resent. Check your inbox and spam folder.");}catch(err){setMessageTone("error");setMessage(err instanceof Error?err.message:"Could not resend confirmation email.");}finally{setResendBusy(false);}}
+ async function resendConfirmation(){setResendBusy(true);try{const {error}=await supabase.auth.resend({type:"signup",email:email.trim(),options:{emailRedirectTo:"https://www.easepay.shop/login"}});if(error)throw error;setMessageTone("success");setMessage("Confirmation email resent. Check your inbox and spam folder.");}catch(err){setMessageTone("error");setMessage(err instanceof Error?err.message:"Could not resend confirmation email.");}finally{setResendBusy(false);}}
  async function submit(e:React.FormEvent){
   e.preventDefault();setBusy(true);setMessage("");
   try{
    if(mode==="signup"){
-    const {data,error}=await supabase.auth.signUp({email:email.trim(),password,options:{emailRedirectTo:window.location.origin+"/login?confirmed=1",data:{full_name:fullName.trim(),name:fullName.trim(),referral_code:referralCode.trim().toUpperCase()}}});
+    const {data,error}=await supabase.auth.signUp({email:email.trim(),password,options:{emailRedirectTo:"https://www.easepay.shop/login",data:{full_name:fullName.trim(),name:fullName.trim(),referral_code:referralCode.trim().toUpperCase()}}});
     if(error)throw error;
     if(!data.session){
      setMessageTone("success");setMessage("Account created. Check your email to confirm your address, then sign in.");
