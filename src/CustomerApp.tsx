@@ -64,7 +64,8 @@ export default function CustomerApp() {
   const [topupError,setTopupError]=useState("");
   const [withdrawError,setWithdrawError]=useState("");
   const [withdrawOpen,setWithdrawOpen] = useState(false);
-  const [activationPromptOpen,setActivationPromptOpen] = useState(false);\n  const [activationPromptType,setActivationPromptType] = useState<"add"|"withdraw">("add");
+  const [activationPromptOpen,setActivationPromptOpen] = useState(false);
+  const [activationPromptType,setActivationPromptType] = useState<"add"|"withdraw">("add");
   const [withdrawAmount,setWithdrawAmount] = useState("");
   const [withdrawMethod,setWithdrawMethod] = useState("UPI");
   const [withdrawDestination,setWithdrawDestination] = useState("");
