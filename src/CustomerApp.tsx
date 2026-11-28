@@ -95,7 +95,7 @@ export default function CustomerApp() {
   const loadSubscriptionHistory=async()=>{if(!authUser)return;setHistoryLoading(true);const {data,error}=await supabase.from("subscription_payment_requests").select("id,plan_key,plan_name,amount_minor,status,utr,submitted_at,created_at,admin_note").eq("customer_id",authUser.id).order("created_at",{ascending:false}).limit(30);if(!error)setSubscriptionHistory(data||[]);else setSubscriptionHistory([]);setHistoryLoading(false);};
   const refreshWallet=async()=>{setWalletLoading(true);const {data,error}=await supabase.rpc("customer_wallet_summary");if(!error&&data)setWallet(data);else if(error)showToast("Balance unavailable: "+error.message);setWalletLoading(false);};
   useEffect(()=>{if(authUser){refreshWallet();loadSubscriptionHistory();setSetupName(authUser.metadata?.full_name||authUser.metadata?.name||"");loadReferralInfo();}},[authUser?.id]);
-  useEffect(()=>{if(subscriptionStatus==="approved"&&section==="Payments"){setSection("Overview");if(window.location.pathname!=="/customer/dashboard")window.history.replaceState({easepaySection:"Overview"},"","/customer/dashboard");}},[subscriptionStatus,section]);
+
   useEffect(()=>{if(!authUser)return;const channel=supabase.channel("customer-activation-"+authUser.id).on("postgres_changes",{event:"UPDATE",schema:"public",table:"subscription_payment_requests",filter:"customer_id=eq."+authUser.id},()=>{loadSubscriptionHistory();refreshWallet();}).subscribe();return()=>{supabase.removeChannel(channel);};},[authUser?.id]);
   const loadReferralInfo=async()=>{if(!authUser)return;setReferralLoading(true);const {data,error}=await supabase.rpc("customer_referral_summary");if(!error)setReferralInfo(data||null);else setReferralInfo(null);setReferralLoading(false);};
   const referralUrl=referralInfo?.link_code?window.location.origin+"/?ref="+encodeURIComponent(referralInfo.link_code):"";
@@ -107,6 +107,7 @@ export default function CustomerApp() {
   const customerInitials=customerName.split(/\s+/).filter(Boolean).slice(0,2).map((part:string)=>part[0]?.toUpperCase()||"").join("")||"CU";
   const subscriptionStatusLabel=subscriptionStatus==="approved"?"Active":subscriptionStatus==="submitted"?"Under review":subscriptionStatus==="rejected"?"Action required":"Not active";
   const subscriptionStatusTone=subscriptionStatus==="approved"?"success":subscriptionStatus==="submitted"?"pending":subscriptionStatus==="rejected"?"danger":"neutral";
+  useEffect(()=>{if(subscriptionStatus==="approved"&&section==="Payments"){setSection("Overview");if(window.location.pathname!=="/customer/dashboard")window.history.replaceState({easepaySection:"Overview"},"","/customer/dashboard");}},[subscriptionStatus,section]);
   const availableMoney=Number(wallet?.available_minor||0)/100;
   const pendingMoney=Number(wallet?.pending_minor||0)/100;
   const receivedMoney=walletTransactions.filter(t=>t.kind==="Credit").reduce((a,t)=>a+t.amount,0);
