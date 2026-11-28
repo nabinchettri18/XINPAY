@@ -718,3 +718,14 @@
 .xp-shell .xp-transaction-tools .xp-filters button{padding:9px 16px;border-radius:9px;font-size:12px;background:#fff;color:#52657d;border:1px solid #d5dfeb}
 .xp-shell .xp-transaction-tools .xp-filters button.active{background:#2864e8;color:#fff;border-color:#2864e8}
 @media(max-width:600px){.xp-shell .xp-transaction-tools{gap:10px}.xp-shell .xp-transaction-tools .xp-search{min-height:48px;padding:11px 12px}.xp-shell .xp-transaction-tools .xp-search input{font-size:14px!important}.xp-shell .xp-transaction-tools .xp-filters button{min-height:40px}}
+
+/* Panel status banner colors follow the actual activation state */
+.xp-shell .xp-info-banner.success{background:#ecfdf5!important;border-color:#a7f3d0!important;color:#047857!important}
+.xp-shell .xp-info-banner.success>svg,.xp-shell .xp-info-banner.success strong,.xp-shell .xp-info-banner.success .xp-banner-status{color:#047857!important}
+.xp-shell .xp-info-banner.success button{background:#fff!important;color:#047857!important;border-color:#a7f3d0!important}
+.xp-shell .xp-info-banner.pending{background:#fffbeb!important;border-color:#fde68a!important;color:#b45309!important}
+.xp-shell .xp-info-banner.pending>svg,.xp-shell .xp-info-banner.pending strong,.xp-shell .xp-info-banner.pending .xp-banner-status{color:#b45309!important}
+.xp-shell .xp-info-banner.pending button{background:#fff!important;color:#b45309!important;border-color:#fde68a!important}
+.xp-shell .xp-info-banner.danger{background:#fff1f2!important;border-color:#fecaca!important;color:#be123c!important}
+.xp-shell .xp-info-banner.danger>svg,.xp-shell .xp-info-banner.danger strong,.xp-shell .xp-info-banner.danger .xp-banner-status{color:#be123c!important}
+.xp-shell .xp-info-banner.danger button{background:#fff!important;color:#be123c!important;border-color:#fecaca!important}
