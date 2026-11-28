@@ -756,3 +756,29 @@
 .xp-shell .xp-info-banner.active>svg,.xp-shell .xp-info-banner.success>svg{color:#047857!important}
 .xp-shell .xp-info-banner.active strong,.xp-shell .xp-info-banner.active .xp-banner-status,.xp-shell .xp-info-banner.success strong,.xp-shell .xp-info-banner.success .xp-banner-status{color:#047857!important}
 .xp-shell .xp-banner-status.success{color:#047857!important}
+
+/* Customer payout-account submission modal */
+.xp-account-submit-modal{width:min(760px,calc(100vw - 28px));max-height:min(90vh,860px);overflow:auto;background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:22px;box-shadow:0 25px 80px #0f172a33}
+.xp-account-submit-intro{font-size:13px;line-height:1.6;color:#64748b;margin:4px 0 18px}
+.xp-account-submit-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.xp-account-submit-modal label{display:flex;flex-direction:column;gap:6px;color:#344256;font-size:12px;font-weight:700}
+.xp-account-submit-modal input,.xp-account-submit-modal select{width:100%;min-width:0;border:1px solid #dbe3ee;border-radius:11px;background:#fff;padding:12px 13px;color:#17243b;font-size:14px;outline:none}
+.xp-account-submit-modal input:focus,.xp-account-submit-modal select:focus{border-color:#2563eb;box-shadow:0 0 0 3px #2563eb15}
+.xp-account-submit-modal .xp-account-qr-upload{margin-top:14px;border:1px dashed #cbd5e1;border-radius:14px;background:#f8fafc;padding:14px}
+.xp-account-submit-modal small{font-size:11px;line-height:1.5;color:#64748b;font-weight:500}
+.xp-account-qr-preview{display:flex;align-items:center;gap:12px;margin:10px 0}
+.xp-account-qr-preview img{width:92px;height:92px;object-fit:contain;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:5px}
+.xp-account-qr-preview span{font-size:12px;color:#64748b;overflow-wrap:anywhere}
+.xp-account-submit-modal>.xp-primary{width:100%;margin-top:16px}
+.xp-account-submissions{margin-top:22px;border-top:1px solid #e2e8f0;padding-top:16px}
+.xp-account-submissions h3{font-size:15px;color:#17243b;margin:0 0 10px}
+.xp-account-submissions>p{font-size:13px;color:#64748b}
+.xp-account-submission-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px;border:1px solid #e2e8f0;border-radius:12px;margin:8px 0}
+.xp-account-submission-row>div{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+.xp-account-submission-row strong{font-size:13px;color:#17243b}
+.xp-account-submission-row small{color:#64748b;font-size:11px}
+.xp-account-status{font-size:11px;font-weight:800;padding:6px 9px;border-radius:999px;background:#fff7ed;color:#c2410c}
+.xp-account-status.approved{background:#ecfdf3;color:#047857}.xp-account-status.rejected{background:#fef2f2;color:#b91c1c}
+.xp-account-submission-row a{font-size:12px;color:#2563eb;text-decoration:underline}
+.xp-account-admin-note{width:100%;font-size:12px;color:#b91c1c;margin:0}
+@media(max-width:600px){.xp-account-submit-modal{padding:17px}.xp-account-submit-grid{grid-template-columns:1fr}.xp-account-submit-modal input,.xp-account-submit-modal select{font-size:16px}}
