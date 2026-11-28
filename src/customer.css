@@ -782,3 +782,9 @@
 .xp-account-submission-row a{font-size:12px;color:#2563eb;text-decoration:underline}
 .xp-account-admin-note{width:100%;font-size:12px;color:#b91c1c;margin:0}
 @media(max-width:600px){.xp-account-submit-modal{padding:17px}.xp-account-submit-grid{grid-template-columns:1fr}.xp-account-submit-modal input,.xp-account-submit-modal select{font-size:16px}}
+
+/* EASEPAY withdrawal flow and active-state clarity */
+.xp-shell .xp-info-banner.active,.xp-shell .xp-info-banner.success{background:#ecfdf3!important;border-color:#86efac!important;color:#15803d!important}
+.xp-shell .xp-banner-status.success{color:#15803d!important;font-weight:800!important}
+.xp-withdraw-add-account{width:100%;margin:4px 0 12px;justify-content:center}
+.xp-withdraw-modal .xp-info-note{margin:10px 0}
