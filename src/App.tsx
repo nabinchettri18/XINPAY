@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import PaymentSettings from "./PaymentSettings";\nimport AccountsReview from "./AccountsReview";
+import PaymentSettings from "./PaymentSettings"; 
+import AccountsReview from "./AccountsReview";
 import { supabase } from "./paymentConfig";
 import EasePayLogo from "./EasePayLogo";
 import {
