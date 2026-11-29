@@ -210,77 +210,31 @@ function ReferralPanel({info,loading,url,refresh,toast}:{info:any;loading:boolea
   );
 }
 function CustomerAuth(){
- const confirmationLanding=new URLSearchParams(window.location.search).get("confirmed")==="1";
+ const confirmed=new URLSearchParams(window.location.search).get("confirmed")==="1";
  const [mode,setMode]=useState<"signin"|"signup">(window.location.pathname==="/signup"?"signup":"signin");
+ const [stage,setStage]=useState<"form"|"payment"|"review">("form");
  const [showPassword,setShowPassword]=useState(false);
  const [fullName,setFullName]=useState("");
  const [referralCode,setReferralCode]=useState(()=>((new URLSearchParams(window.location.search).get("ref")||"").trim().toUpperCase()));
- const [email,setEmail]=useState("");
- const [password,setPassword]=useState("");
- const [busy,setBusy]=useState(false);
- const [message,setMessage]=useState("");
- const [messageTone,setMessageTone]=useState<"error"|"success">("error");
- const [resendBusy,setResendBusy]=useState(false);
- useEffect(()=>{
-  let alive=true;
-  supabase.auth.getSession().then(async({data})=>{
-   if(!alive)return;
-   if(confirmationLanding){
-    if(data.session)await supabase.auth.signOut();
-    if(alive){setMessageTone("success");setMessage("Email confirmed successfully. Please sign in to continue.");}
-   }else if(data.session){window.location.replace("/customer");}
-  });
-  const {data:{subscription}}=supabase.auth.onAuthStateChange((event,session)=>{
-   if(!confirmationLanding&&session&&(event==="SIGNED_IN"||event==="TOKEN_REFRESHED"))window.location.replace("/customer");
-  });
-  const onPop=()=>setMode(window.location.pathname==="/signup"?"signup":"signin");
-  window.addEventListener("popstate",onPop);
-  return()=>{alive=false;subscription.unsubscribe();window.removeEventListener("popstate",onPop)};
- },[]);
-
- function switchMode(next:"signin"|"signup"){
-  setMode(next);setMessage("");setFullName("");setPassword("");setShowPassword(false);
-  const referral=new URLSearchParams(window.location.search).get("ref");
-  const url=next==="signup"?(referral?"/signup?ref="+encodeURIComponent(referral):"/signup"):"/login";
-  window.history.pushState({}, "", url);
- }
- async function resendConfirmation(){setResendBusy(true);try{const {error}=await supabase.auth.resend({type:"signup",email:email.trim(),options:{emailRedirectTo:"https://www.easepay.shop/login"}});if(error)throw error;setMessageTone("success");setMessage("Confirmation email resent. Check your inbox and spam folder.");}catch(err){setMessageTone("error");setMessage(err instanceof Error?err.message:"Could not resend confirmation email.");}finally{setResendBusy(false);}}
- async function submit(e:React.FormEvent){
-  e.preventDefault();setBusy(true);setMessage("");
-  try{
-   if(mode==="signup"){
-    const {data,error}=await supabase.auth.signUp({email:email.trim(),password,options:{emailRedirectTo:"https://www.easepay.shop/login",data:{full_name:fullName.trim(),name:fullName.trim(),referral_code:referralCode.trim().toUpperCase()}}});
-    if(error)throw error;
-    if(!data.session){
-     setMessageTone("success");setMessage("Account created. Check your email to confirm your address, then sign in.");
-     switchMode("signin");setMessageTone("success");setMessage("Account created. Check your email to confirm your address, then sign in.");
-     return;
-    }
-    window.location.replace("/customer");return;
-   }
-   const {data,error}=await supabase.auth.signInWithPassword({email:email.trim(),password});
-   if(error)throw error;
-   if(!data.session)throw new Error("Sign-in did not create a session. Please try again.");
-   window.location.replace("/customer");
-  }catch(err){setMessageTone("error");setMessage(err instanceof Error?err.message:"Authentication failed.");}
-  finally{setBusy(false);}
- }
- return <div className="xp-auth-wrap"><div className="xp-auth-layout"><aside className="xp-auth-aside"><a className="xp-auth-home" href="/" aria-label="Return to EasePay home"><EasePayLogo inverse /></a><div className="xp-auth-aside-copy"><span className="xp-auth-aside-label">PAYMENTS MADE CLEAR</span><h2>Everything you need.<br/><em>Nothing you don't.</em></h2><p>One secure place to manage your account, payment requests and activity.</p><div className="xp-auth-benefits"><span><ShieldCheck size={17}/> Secure account access</span><span><Activity size={17}/> Clear payment activity</span></div></div><div className="xp-auth-aside-bottom">EASEPAY <span>·</span> SIMPLE. SECURE. CLEAR.</div></aside><form className="xp-auth-card" onSubmit={submit}>
-  <div className="xp-auth-card-top"><span className="xp-auth-kicker">CUSTOMER PORTAL</span><span className="xp-auth-secure-chip"><ShieldCheck size={14}/> Secure sign-in</span></div>
-  <h1>{mode==="signin"?"Welcome back":"Create your account"}</h1>
-  <p>{mode==="signin"?"Sign in to pick up where you left off.":"Set up your account to continue to payment setup and your dashboard."}</p>
-  {mode==="signup"&&<label className="xp-auth-field"><span>Full name</span><input type="text" value={fullName} onChange={e=>setFullName(e.target.value)} required minLength={2} maxLength={80} autoComplete="name" placeholder="Your full name"/></label>}
-  <label className="xp-auth-field"><span>Email address</span><input type="email" value={email} onChange={e=>setEmail(e.target.value)} required autoComplete="email" placeholder="you@example.com"/></label>
-  {mode==="signup"&&<label className="xp-auth-field"><span>Referral ID <small>(optional)</small></span><input type="text" value={referralCode} readOnly autoComplete="off" maxLength={32} placeholder="Applied automatically from referral link"/></label>}
-  <label className="xp-auth-field"><span>Password</span><div className="xp-password-wrap"><input type={showPassword?"text":"password"} value={password} onChange={e=>setPassword(e.target.value)} required minLength={6} autoComplete={mode==="signin"?"current-password":"new-password"} placeholder="At least 6 characters"/><button type="button" className="xp-password-toggle" onClick={()=>setShowPassword(v=>!v)} aria-label={showPassword?"Hide password":"Show password"}>{showPassword?<EyeOff size={18}/>:<Eye size={18}/>}</button></div></label>
-  <button className="xp-primary xp-auth-submit" disabled={busy}>{busy?<><span className="xp-auth-spinner"/>Please wait…</>:mode==="signin"?"Sign in":"Create account"}<span className="xp-auth-arrow">→</span></button>
-  {message ? <div className={messageTone==="success"?"xp-auth-message success":"xp-proof-error"} role="status">{message}</div> : null}
-  {messageTone==="success"&&message.includes("confirm your address") ? <button type="button" className="xp-auth-resend" onClick={resendConfirmation} disabled={resendBusy||!email.trim()}>{resendBusy?"Sending…":"Resend confirmation email"}</button> : null}
-  <div className="xp-auth-switch">{mode==="signin"?"New to EasePay?":"Already registered?"}<button type="button" onClick={()=>switchMode(mode==="signin"?"signup":"signin")}>{mode==="signin"?"Create account":"Sign in"}</button></div>
-  <div className="xp-auth-foot"><ShieldCheck size={16}/> Your credentials are encrypted and protected <a href="/">Back to home</a></div>
- </form></div></div>
-}
-function CustomerSetup({name,setName,busy,error,submit}:{name:string;setName:(v:string)=>void;busy:boolean;error:string;submit:(e:any)=>void}){return <div className="xp-auth-wrap"><form className="xp-auth-card xp-setup-card" onSubmit={submit}><div className="xp-brand"><EasePayLogo inverse /></div><div className="xp-auth-kicker">ACCOUNT SETUP · 1 OF 1</div><h1>Complete your profile</h1><p>Tell us what name to use on your customer account and payment records.</p><label>Full name<input value={name} onChange={e=>setName(e.target.value)} required minLength={2} maxLength={80} autoComplete="name" placeholder="Your full name"/></label><button className="xp-primary" disabled={busy||name.trim().length<2}>{busy?"Saving…":"Continue to dashboard"}</button>{error&&<div className="xp-proof-error">{error}</div>}<div className="xp-auth-foot"><ShieldCheck size={15}/> Secure account access</div></form></div>}
+ const [email,setEmail]=useState("");const [password,setPassword]=useState("");
+ const [busy,setBusy]=useState(false);const [message,setMessage]=useState("");const [messageTone,setMessageTone]=useState<"error"|"success">("error");
+ const [config,setConfig]=useState<PaymentConfig>({upiId:"",beneficiary:"",instructions:"",enabled:false,cryptoEnabled:false,cryptoAsset:"USDT",cryptoNetwork:"TRON (TRC20)",cryptoWalletAddress:"",cryptoMemo:"",cryptoInstructions:""});
+ const [reg,setReg]=useState<{requestId:string;token:string}|null>(null);
+ const [utr,setUtr]=useState("");const [proof,setProof]=useState<File|null>(null);const [submitBusy,setSubmitBusy]=useState(false);
+ useEffect(()=>{loadPaymentConfig().then(setConfig);const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,session)=>{if(session&&!confirmed)window.location.replace("/customer")});supabase.auth.getSession().then(({data})=>{if(data.session&&!confirmed)window.location.replace("/customer")});return()=>subscription.unsubscribe()},[]);
+ useEffect(()=>{if(confirmed){setMode("signin");setMessageTone("success");setMessage("Email verified. Sign in using your email and password.");}},[confirmed]);
+ function switchMode(next:"signin"|"signup"){setMode(next);setStage("form");setMessage("");setFullName("");setPassword("");setShowPassword(false);const ref=new URLSearchParams(window.location.search).get("ref");window.history.pushState({},"",next==="signup"?(ref?"/signup?ref="+encodeURIComponent(ref):"/signup"):"/login");}
+ async function startRegistration(){setBusy(true);setMessage("");try{const response=await fetch("/api/registration/start",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({fullName,email,password,referralCode})});const data=await response.json();if(!response.ok)throw new Error(data.error||"Registration could not be started");setReg({requestId:data.requestId,token:data.token});setStage("payment");}catch(e){setMessage(e instanceof Error?e.message:"Could not start registration.");}finally{setBusy(false)}}
+ async function submitProof(){if(!reg||!proof)return;setSubmitBusy(true);setMessage("");try{const base64=await new Promise<string>((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(",")[1]||"");reader.onerror=()=>reject(new Error("Could not read proof file"));reader.readAsDataURL(proof)});const response=await fetch("/api/registration/submit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({requestId:reg.requestId,token:reg.token,utr,fileName:proof.name,mimeType:proof.type,fileBase64:base64})});const data=await response.json();if(!response.ok)throw new Error(data.error||"Proof submission failed");setStage("review");}catch(e){setMessage(e instanceof Error?e.message:"Could not submit proof.");}finally{setSubmitBusy(false)}}
+ async function submit(e:React.FormEvent){e.preventDefault();setBusy(true);setMessage("");try{if(mode==="signup"){await startRegistration();return;}const {data,error}=await supabase.auth.signInWithPassword({email:email.trim(),password});if(error)throw error;if(!data.session)throw new Error("Sign-in did not create a session.");window.location.replace("/customer");}catch(e){setMessageTone("error");setMessage(e instanceof Error?e.message:"Authentication failed.");}finally{setBusy(false)}}
+ const upi="upi://pay?pa="+encodeURIComponent(config.upiId)+"&pn="+encodeURIComponent(config.beneficiary)+"&am=299&cu=INR&tn="+encodeURIComponent("EASEPAY registration fee");
+ if(stage==="review")return <div className="xp-auth-wrap"><section className="xp-auth-card xp-registration-review"><div className="xp-auth-kicker">REGISTRATION PAYMENT RECEIVED</div><h1>Payment under review</h1><p>We received your ₹299 registration payment proof. After admin approval, a verification email will be sent to <strong>{email}</strong>.</p><div className="xp-review-status"><span className="xp-review-dot"/><strong>Pending admin review</strong><span>Usually 24–48 hours</span></div><div className="xp-review-details"><div><small>Registration fee</small><strong>₹299</strong></div><div><small>UTR</small><strong>{utr}</strong></div></div><button className="xp-secondary" onClick={()=>switchMode("signin")}>Return to sign in</button></section></div>;
+ return <div className="xp-auth-wrap"><div className="xp-auth-layout"><aside className="xp-auth-aside"><a className="xp-auth-home" href="/" aria-label="Return to EasePay home"><EasePayLogo inverse/></a><div className="xp-auth-aside-copy"><span className="xp-auth-aside-label">PAYMENTS MADE CLEAR</span><h2>Everything you need.<br/><em>Nothing you don't.</em></h2><p>One secure place to manage your account, payment requests and activity.</p><div className="xp-auth-benefits"><span><ShieldCheck size={17}/> Secure account access</span><span><Activity size={17}/> Clear payment activity</span></div></div><div className="xp-auth-aside-bottom">EASEPAY <span>·</span> SIMPLE. SECURE. CLEAR.</div></aside><section className="xp-auth-card">
+ <div className="xp-auth-card-top"><span className="xp-auth-kicker">CUSTOMER PORTAL</span><span className="xp-auth-secure-chip"><ShieldCheck size={14}/> Secure sign-in</span></div>
+ {stage==="payment"?<><h1>Registration fee</h1><p>Pay the one-time ₹299 registration fee to submit your application.</p><div className="xp-registration-amount">₹299 <small>one-time registration</small></div>{config.enabled&&config.upiId?<div className="xp-registration-qr"><QRCodeSVG value={upi} size={190} includeMargin/><strong>{config.upiId}</strong><small>{config.beneficiary}</small><a className="xp-secondary" href={upi}>Open UPI app</a></div>:<div className="xp-proof-error">Registration payment details are not configured yet. Please contact support.</div>}<p className="xp-registration-instructions">{config.instructions}</p><label className="xp-auth-field"><span>UTR / transaction reference</span><input value={utr} onChange={e=>setUtr(e.target.value)} minLength={8} maxLength={35} required placeholder="Enter transaction UTR"/></label><label className="xp-auth-field"><span>Payment screenshot</span><input type="file" accept="image/png,image/jpeg,image/webp,application/pdf" onChange={e=>setProof(e.target.files?.[0]||null)} required/><small>JPG, PNG, WEBP or PDF · Max 5 MB</small></label><button className="xp-primary xp-auth-submit" disabled={submitBusy||utr.trim().length<8||!proof} onClick={submitProof}>{submitBusy?"Submitting proof…":"Submit payment proof"}<span className="xp-auth-arrow">→</span></button><button type="button" className="xp-auth-resend" onClick={()=>{setStage("form");setReg(null)}}>Cancel registration</button></>:<><h1>{mode==="signin"?"Welcome back":"Create your account"}</h1><p>{mode==="signin"?"Sign in using your email and password.":"Enter your details, then pay ₹299 to submit your registration for approval."}</p><form onSubmit={submit}>{mode==="signup"&&<label className="xp-auth-field"><span>Full name</span><input value={fullName} onChange={e=>setFullName(e.target.value)} required minLength={2} maxLength={80} autoComplete="name" placeholder="Your full name"/></label>}<label className="xp-auth-field"><span>Email address</span><input type="email" value={email} onChange={e=>setEmail(e.target.value)} required autoComplete="email" placeholder="you@example.com"/></label>{mode==="signup"&&<label className="xp-auth-field"><span>Referral ID <small>(optional)</small></span><input value={referralCode} readOnly placeholder="Applied automatically from referral link"/></label>}<label className="xp-auth-field"><span>Password</span><div className="xp-password-wrap"><input type={showPassword?"text":"password"} value={password} onChange={e=>setPassword(e.target.value)} required minLength={6} autoComplete={mode==="signin"?"current-password":"new-password"} placeholder="At least 6 characters"/><button type="button" className="xp-password-toggle" onClick={()=>setShowPassword(v=>!v)}>{showPassword?<EyeOff size={18}/>:<Eye size={18}/>}</button></div></label><button className="xp-primary xp-auth-submit" disabled={busy}>{busy?"Please wait…":mode==="signin"?"Sign in":"Pay ₹299 & Continue"}<span className="xp-auth-arrow">→</span></button></form>{message&&<div className={messageTone==="success"?"xp-auth-message success":"xp-proof-error"} role="status">{message}</div>}<div className="xp-auth-switch">{mode==="signin"?"New to EasePay?":"Already registered?"}<button type="button" onClick={()=>switchMode(mode==="signin"?"signup":"signin")}>{mode==="signin"?"Register":"Sign in"}</button></div></>}
+ <div className="xp-auth-foot"><ShieldCheck size={16}/> Your credentials are encrypted and protected <a href="/">Back to home</a></div>
+ </section></div></div>
+}function CustomerSetup({name,setName,busy,error,submit}:{name:string;setName:(v:string)=>void;busy:boolean;error:string;submit:(e:any)=>void}){return <div className="xp-auth-wrap"><form className="xp-auth-card xp-setup-card" onSubmit={submit}><div className="xp-brand"><EasePayLogo inverse /></div><div className="xp-auth-kicker">ACCOUNT SETUP · 1 OF 1</div><h1>Complete your profile</h1><p>Tell us what name to use on your customer account and payment records.</p><label>Full name<input value={name} onChange={e=>setName(e.target.value)} required minLength={2} maxLength={80} autoComplete="name" placeholder="Your full name"/></label><button className="xp-primary" disabled={busy||name.trim().length<2}>{busy?"Saving…":"Continue to dashboard"}</button>{error&&<div className="xp-proof-error">{error}</div>}<div className="xp-auth-foot"><ShieldCheck size={15}/> Secure account access</div></form></div>}
 function PageHeading({title,subtitle}:{title:string;subtitle:string}){return <div className="xp-page-heading"><div><h1>{title}</h1><p className="xp-subtitle">{subtitle}</p></div></div>}
 function TransactionList({items,onSelect}:{items:Tx[];onSelect:(tx:Tx)=>void}){return <div className="xp-transaction-list">{items.map(t=><button className="xp-transaction-row" key={t.id} onClick={()=>onSelect(t)}><div className="xp-transaction-symbol">{t.icon}</div><div className="xp-transaction-info"><strong>{t.name}</strong><small>{t.detail} <span>·</span> {t.date}</small></div><div className="xp-transaction-value"><strong className={t.kind==="Credit"?"credit":""}>{t.kind==="Credit"?"+":"−"}{money(t.amount)}</strong><small className={"xp-status "+t.status.toLowerCase()}>{t.status}</small></div><ChevronRight className="xp-row-chevron" size={16}/></button>)}</div>}
 
