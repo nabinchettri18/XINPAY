@@ -141,7 +141,7 @@ footer{color:#718096!important}
 
 /* Shared admin shell for standalone review modules */
 .admin-module-shell{min-height:100vh;background:#f4f7fb;color:#172337}
-.admin-module-main{min-width:0;flex:1;min-height:100vh;background:#f4f7fb}
+.admin-module-main{min-width:0;flex:1;min-height:100vh;margin-left:252px;background:#f4f7fb}
 .admin-module-shell .sidebar{position:fixed;inset:0 auto 0 0;z-index:20;display:flex;flex-direction:column}
 .admin-module-shell .sidebar nav{overflow-y:auto;flex:1}
 .admin-module-shell .sidebar-bottom{margin-top:auto}
@@ -149,7 +149,8 @@ footer{color:#718096!important}
 .admin-module-shell .mobile-menu{display:none}
 .admin-module-shell .scrim{display:none}
 .admin-module-shell .admin-signout{display:flex;align-items:center;gap:7px}
-@media(max-width:900px){
+@media(max-width:1024px){
+ .admin-module-main{margin-left:0}
  .admin-module-shell .sidebar{width:270px;transform:translateX(-100%);transition:transform .22s ease}
  .admin-module-shell .sidebar.open{transform:translateX(0)}
  .admin-module-shell .mobile-menu{display:grid}
