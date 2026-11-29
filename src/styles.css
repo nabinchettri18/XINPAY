@@ -247,3 +247,35 @@ footer{color:#718096!important}
  }
  .app-shell .sidebar-bottom{flex:0 0 auto;margin-top:auto}
 }
+
+
+/* Mobile admin drawer: scroll only the navigation list, keep header/footer visible */
+@media(max-width:900px){
+ .app-shell .sidebar,
+ .admin-module-shell .sidebar{
+   height:100dvh;
+   max-height:100dvh;
+   min-height:0;
+   overflow:hidden;
+   display:flex;
+   flex-direction:column;
+   overscroll-behavior:contain;
+ }
+ .app-shell .sidebar nav,
+ .admin-module-shell .sidebar nav{
+   flex:1 1 auto;
+   min-height:0;
+   overflow-y:auto;
+   overflow-x:hidden;
+   overscroll-behavior:contain;
+   -webkit-overflow-scrolling:touch;
+   touch-action:pan-y;
+   scrollbar-width:thin;
+ }
+ .app-shell .sidebar-bottom,
+ .admin-module-shell .sidebar-bottom{
+   flex:0 0 auto;
+   margin-top:12px;
+   padding-bottom:max(12px,env(safe-area-inset-bottom));
+ }
+}
