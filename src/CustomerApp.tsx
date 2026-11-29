@@ -110,7 +110,7 @@ export default function CustomerApp() {
 
   useEffect(()=>{if(!authUser)return;const channel=supabase.channel("customer-activation-"+authUser.id).on("postgres_changes",{event:"UPDATE",schema:"public",table:"subscription_payment_requests",filter:"customer_id=eq."+authUser.id},()=>{loadSubscriptionHistory();refreshWallet();}).subscribe();return()=>{supabase.removeChannel(channel);};},[authUser?.id]);
   const loadReferralInfo=async()=>{if(!authUser)return;setReferralLoading(true);const {data,error}=await supabase.rpc("customer_referral_summary");if(!error)setReferralInfo(data||null);else setReferralInfo(null);setReferralLoading(false);};
-  const referralUrl=referralInfo?.link_code?window.location.origin+"/?ref="+encodeURIComponent(referralInfo.link_code):"";
+  const referralUrl=referralInfo?.link_code?"https://easepay.shop/?ref="+encodeURIComponent(referralInfo.link_code):"";
   const walletTransactions:Tx[]=(wallet?.transactions||[]).map((t:any)=>({id:t.id,name:t.entry_type==="credit"?"Funds received":"Funds debited",detail:t.description||t.source_type,date:new Date(t.created_at).toLocaleString("en-IN"),amount:Number(t.amount_minor||0)/100,status:"Completed",kind:t.entry_type==="credit"?"Credit":"Debit",icon:t.entry_type==="credit"?"↓":"↑"}));
   const walletWithdrawals=(wallet?.withdrawals||[]);
   const customerName=authUser?.metadata?.full_name||authUser?.metadata?.name||"Customer";
