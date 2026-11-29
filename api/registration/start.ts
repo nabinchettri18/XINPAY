@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { supabaseAdmin } from "../_lib/supabase";
+import { supabaseAdmin } from "../_lib/supabase.js";
 import { randomBytes, createHash } from "node:crypto";
 const json=(res:VercelResponse,status:number,body:any)=>res.status(status).json(body);
 export default async function handler(req:VercelRequest,res:VercelResponse){
