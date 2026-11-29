@@ -7,6 +7,7 @@ import ProofReview from "./ProofReview";
 import AdminWithdrawals from "./AdminWithdrawals";
 import AdminWalletTopups from "./AdminWalletTopups";
 import AdminReferrals from "./AdminReferrals";
+import RegistrationFeeReview from "./RegistrationFeeReview";
 import AdminModuleShell from "./AdminModuleShell";
 import { supabase } from "./paymentConfig";
 import { ShieldCheck } from "lucide-react";
@@ -55,6 +56,7 @@ function Root(){
     if(adminPath==="/withdrawals"||adminPath.startsWith("/withdrawals/"))return <AdminAuth><AdminModuleShell active="Withdrawal Requests"><AdminWithdrawals/></AdminModuleShell></AdminAuth>;
     if(adminPath==="/topups"||adminPath.startsWith("/topups/"))return <AdminAuth><AdminModuleShell active="Wallet Top-ups"><AdminWalletTopups/></AdminModuleShell></AdminAuth>;
     if(adminPath==="/referrals"||adminPath.startsWith("/referrals/"))return <AdminAuth><AdminModuleShell active="Referrals"><AdminReferrals/></AdminModuleShell></AdminAuth>;
+    if(adminPath==="/registration"||adminPath.startsWith("/registration/"))return <AdminAuth><AdminModuleShell active="Registration Fee Review"><RegistrationFeeReview/></AdminModuleShell></AdminAuth>;
     return <AdminAuth><App/></AdminAuth>;
   }
   return <div className="xp-auth-loading">Redirecting…</div>;
