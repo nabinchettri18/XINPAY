@@ -29,6 +29,8 @@ export default function CustomerApp() {
   const [referralLoading,setReferralLoading]=useState(false);
   const [subscriptionHistory,setSubscriptionHistory]=useState<any[]>([]);
   const [historyLoading,setHistoryLoading]=useState(false);
+  const latestSubscription=subscriptionHistory[0]||null;
+  const subscriptionStatus=latestSubscription?.status||"not_started";
   const [showBuyHistory,setShowBuyHistory]=useState(false);
   const [clockNow,setClockNow]=useState(Date.now());
   useEffect(()=>{const timer=setInterval(()=>setClockNow(Date.now()),1000);return()=>clearInterval(timer);},[]);
@@ -111,8 +113,6 @@ export default function CustomerApp() {
   const referralUrl=referralInfo?.link_code?window.location.origin+"/?ref="+encodeURIComponent(referralInfo.link_code):"";
   const walletTransactions:Tx[]=(wallet?.transactions||[]).map((t:any)=>({id:t.id,name:t.entry_type==="credit"?"Funds received":"Funds debited",detail:t.description||t.source_type,date:new Date(t.created_at).toLocaleString("en-IN"),amount:Number(t.amount_minor||0)/100,status:"Completed",kind:t.entry_type==="credit"?"Credit":"Debit",icon:t.entry_type==="credit"?"↓":"↑"}));
   const walletWithdrawals=(wallet?.withdrawals||[]);
-  const latestSubscription=subscriptionHistory[0]||null;
-  const subscriptionStatus=latestSubscription?.status||"not_started";
   const customerName=authUser?.metadata?.full_name||authUser?.metadata?.name||"Customer";
   const customerInitials=customerName.split(/\s+/).filter(Boolean).slice(0,2).map((part:string)=>part[0]?.toUpperCase()||"").join("")||"CU";
   const subscriptionStatusLabel=subscriptionStatus==="approved"?"Active":subscriptionStatus==="submitted"?"Under review":subscriptionStatus==="rejected"?"Action required":"Not active";
