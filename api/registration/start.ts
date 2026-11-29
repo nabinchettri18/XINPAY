@@ -14,5 +14,5 @@ export default async function handler(req:VercelRequest,res:VercelResponse){
   const {error:insertError}=await admin.from("registration_fee_requests").insert({user_id:user.id,full_name:fullName.trim(),email:user.email,referral_code:String(referralCode||"").trim().toUpperCase()||null,status:"awaiting_payment",request_token_hash:createHash("sha256").update(token).digest("hex")});
   if(insertError){await admin.auth.admin.deleteUser(user.id);return json(res,500,{error:"Could not create registration request."});}
   return json(res,200,{requestId:user.id,token});
- }catch{return json(res,500,{error:"Registration could not be started."});}
+ }catch(error){console.error("registration/start failed:",error);return json(res,500,{error:"Registration could not be started. Check server configuration and try again."});}
 }
