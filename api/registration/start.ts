@@ -6,7 +6,7 @@ export default async function handler(req:VercelRequest,res:VercelResponse){
  if(req.method!=="POST")return json(res,405,{error:"Method not allowed"});
  try{
   const {fullName,email,password,referralCode}=req.body||{};
-  if(typeof fullName!=="string"||fullName.trim().length<2||fullName.trim().length>80||typeof email!=="string"||!/^\\S+@\\S+\\.\\S+$/.test(email)||typeof password!=="string"||password.length<6)return json(res,400,{error:"Enter a valid name, email and password (minimum 6 characters)."});
+  if(typeof fullName!=="string"||fullName.trim().length<2||fullName.trim().length>80||typeof email!=="string"||!/^\S+@\S+\.\S+$/.test(email)||typeof password!=="string"||password.length<6)return json(res,400,{error:"Enter a valid name, email and password (minimum 6 characters)."});
   const admin=supabaseAdmin();const token=randomBytes(32).toString("hex");
   const {data:userData,error:userError}=await admin.auth.admin.createUser({email:email.trim().toLowerCase(),password,email_confirm:false,user_metadata:{full_name:fullName.trim(),name:fullName.trim(),referral_code:String(referralCode||"").trim().toUpperCase(),registration_payment_required:true}});
   if(userError)return json(res,400,{error:userError.message});
