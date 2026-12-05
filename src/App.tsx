@@ -1,20 +1,21 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import PaymentSettings from "./PaymentSettings"; 
+import PaymentSettings from "./PaymentSettings";
+import PlanPricing from "./PlanPricing"; 
 import AccountsReview from "./AccountsReview";
 import { supabase } from "./paymentConfig";
 import EasePayLogo from "./EasePayLogo";
 import {
   Activity, ArrowUpRight, Bell, Building2, ChevronDown, CircleHelp,
-  CreditCard, FileCheck, LayoutDashboard, Menu, Search, Settings,
+  CreditCard, FileCheck, LayoutDashboard, Menu, Search, Settings, Tag,
   ShieldCheck, Wallet, X, Users, LogOut, RefreshCw, ClipboardList
 } from "lucide-react";
 
-type NavKey = "Overview" | "Transactions" | "Settlements" | "Accounts" | "Customers" | "Support" | "Payment Settings" | "Payment Proof Review" | "Withdrawal Requests" | "Wallet Top-ups" | "Referrals" | "Audit Logs" | "Settings";
+type NavKey = "Overview" | "Transactions" | "Settlements" | "Accounts" | "Customers" | "Support" | "Payment Settings" | "Subscription Pricing" | "Payment Proof Review" | "Withdrawal Requests" | "Wallet Top-ups" | "Referrals" | "Audit Logs" | "Settings";
 const navItems: { label: NavKey; icon: typeof LayoutDashboard }[] = [
   { label: "Overview", icon: LayoutDashboard }, { label: "Transactions", icon: Activity },
   { label: "Settlements", icon: Wallet }, { label: "Accounts", icon: Building2 },
   { label: "Customers", icon: Users }, { label: "Support", icon: CircleHelp },
-  { label: "Payment Settings", icon: Wallet }, { label: "Payment Proof Review", icon: FileCheck },
+  { label: "Payment Settings", icon: Wallet }, { label: "Subscription Pricing", icon: Tag }, { label: "Payment Proof Review", icon: FileCheck },
   { label: "Withdrawal Requests", icon: Wallet }, { label: "Wallet Top-ups", icon: Wallet },
   { label: "Referrals", icon: Users }, { label: "Audit Logs", icon: ClipboardList }, { label: "Settings", icon: Settings }
 ];
@@ -112,7 +113,7 @@ export default function App(){
       <section className="panel transactions-panel"><div className="panel-heading"><div><h2>Recent activity</h2><p>Latest submitted/reviewed payment and withdrawal records</p></div><button className="secondary-button" onClick={loadOverview}>Refresh</button></div><ActivityTable rows={recent}/></section>
     </>:active==="Customers"?<section className="panel transactions-panel"><div className="panel-heading transaction-heading"><div><h2>Customer directory</h2><p>Admin RPC results · account and referral overview</p></div><div className="table-actions"><div className="search-field"><Search size={16}/><input placeholder="Search name, email or customer ID" value={query} onChange={e=>setQuery(e.target.value)}/></div><button className="secondary-button" onClick={loadCustomers}>Search</button></div></div><div className="table-wrap"><table><thead><tr><th>Customer</th><th>Customer ID</th><th>Referral link</th><th>Referrals</th><th>Qualified</th><th>Rewarded</th></tr></thead><tbody>{customers.map(c=><tr key={c.customer_id}><td><strong>{c.full_name||"Customer"}</strong><small>{c.email||"Email unavailable"}</small></td><td className="id-cell">{c.customer_id}</td><td>{c.referral_code&&!c.link_revoked_at?"Active":c.link_revoked_at?"Revoked":"Not assigned"}</td><td>{c.referral_count||0}</td><td>{c.qualified_count||0}</td><td>{money(Number(c.rewarded_minor||0))}</td></tr>)}</tbody></table>{!loading&&customers.length===0&&<div className="no-results">No customer accounts returned.</div>}</div></section>
     :active==="Audit Logs"?<section className="panel transactions-panel"><div className="panel-heading"><div><h2>Audit trail</h2><p>Latest recorded administrative and system events</p></div><button className="secondary-button" onClick={loadOverview}>Refresh</button></div><div className="table-wrap"><table><thead><tr><th>Time</th><th>Action</th><th>Target</th><th>Actor</th><th>Request ID</th></tr></thead><tbody>{audit.map(a=><tr key={a.id}><td className="date-cell">{stamp(a.created_at)}</td><td>{a.action}</td><td>{a.target||"—"}</td><td className="id-cell">{a.actor_id||"System"}</td><td className="id-cell">{a.request_id||"—"}</td></tr>)}</tbody></table>{audit.length===0&&<div className="no-results">No audit events available.</div>}</div></section>
-    :active==="Payment Settings"?<PaymentSettings/>:active==="Support"?<section className="panel transactions-panel">
+    :active==="Subscription Pricing"?<PlanPricing/>:active==="Payment Settings"?<PaymentSettings/>:active==="Support"?<section className="panel transactions-panel">
       <div className="panel-heading">
         <div><h2>Customer support tickets</h2><p>Review customer issues, reply, and update ticket status.</p></div>
         <div className="table-actions">
