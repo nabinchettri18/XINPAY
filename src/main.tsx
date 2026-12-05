@@ -14,6 +14,7 @@ import { ShieldCheck } from "lucide-react";
 import EasePayLogo from "./EasePayLogo";
 import "./styles.css";
 import "./customer.css";
+import "./plan-pricing.css";
 
 function Root(){
   const isAdminDomain = ["admin.easepay.shop","admin.easepay.in"].includes(window.location.hostname.toLowerCase());
