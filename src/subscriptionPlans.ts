@@ -1,0 +1,3 @@
+import { supabase } from "./paymentConfig";
+export type SubscriptionPlan={plan_key:"starter"|"business"|"premium";plan_name:string;display_name:string;amount_minor:number;crypto_amount:number;enabled:boolean;updated_at:string|null};
+export async function loadSubscriptionPlans():Promise<SubscriptionPlan[]>{const {data,error}=await supabase.from("subscription_plans").select("plan_key,plan_name,display_name,amount_minor,crypto_amount,enabled,updated_at").eq("enabled",true).order("plan_key");if(error)throw error;return (data||[]) as SubscriptionPlan[];}
