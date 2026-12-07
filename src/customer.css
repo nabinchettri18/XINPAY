@@ -795,3 +795,26 @@
 .xp-reg-qr-card{display:grid!important;gap:13px!important;margin:0!important;padding:17px!important;border:1px solid #244462!important;border-radius:18px!important;background:linear-gradient(160deg,#0e2238,#0a1728)!important}.xp-reg-qr-label{display:flex;align-items:center;gap:7px;color:#9fd8ff;font-size:12px;font-weight:800}.xp-reg-qr-frame{display:grid;place-items:center;padding:12px;background:#fff;border-radius:15px;width:max-content;max-width:100%;margin:0 auto;box-shadow:0 10px 28px #0003}.xp-reg-qr-frame svg{width:min(208px,58vw)!important;height:auto!important}.xp-reg-payee{display:grid;gap:5px;padding:13px;border-radius:13px;background:#10243b;border:1px solid #243c58}.xp-reg-payee small,.xp-reg-payee-name small{font-size:10px;color:#86a1bd;text-transform:uppercase;letter-spacing:1px;font-weight:800}.xp-reg-payee strong{font-size:14px;color:#e7f2ff;overflow-wrap:anywhere}.xp-reg-payee button{justify-self:start;border:1px solid #315476;border-radius:8px;background:#132e4b;color:#80caff;padding:7px 10px;font-size:11px;font-weight:800}.xp-reg-payee-name{display:grid;gap:4px;padding:2px 1px}.xp-reg-payee-name strong{font-size:14px;color:#d8e7f7;overflow-wrap:anywhere}.xp-reg-open-upi{display:flex!important;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:12px!important;background:#12314e!important;border-color:#2a4e71!important;color:#9edaff!important;font-weight:800!important;text-decoration:none!important}.xp-reg-open-upi span{font-size:17px}
 .xp-reg-instructions{padding:13px 14px;border:1px solid #203750;border-radius:13px;background:#0b1b2c}.xp-reg-instructions strong{font-size:12px;color:#cce2f8}.xp-reg-instructions p{font-size:12px!important;line-height:1.6!important;margin:5px 0 0!important;color:#91a9c3!important}.xp-reg-proof-section{display:grid;gap:12px;padding:16px;border:1px solid #213a56;border-radius:16px;background:#0a1727}.xp-reg-proof-title{display:flex;align-items:center;gap:10px}.xp-reg-proof-title>span{display:grid;place-items:center;width:27px;height:27px;border-radius:8px;background:#163652;color:#79caff;font-size:11px;font-weight:900}.xp-reg-proof-title>div{display:grid;gap:3px}.xp-reg-proof-title strong{font-size:13px;color:#e2efff}.xp-reg-proof-title small{font-size:11px;color:#8ba3bd}.xp-reg-proof-section .xp-auth-field{margin:0!important}.xp-reg-proof-section input{min-width:0}.xp-reg-file-label input[type=file]{height:auto!important;padding:12px!important;font-size:12px!important;background:#0e2034!important;border:1px dashed #385879!important}.xp-reg-file-label small{color:#91a9c3!important;font-size:11px!important}.xp-reg-file-selected{display:flex;align-items:center;gap:8px;padding:9px 10px;background:#112c45;border-radius:9px;color:#9edaff;font-size:12px}.xp-reg-file-selected span{overflow-wrap:anywhere}
 @media(max-width:420px){.xp-reg-fee-card{padding:14px}.xp-reg-fee-card strong{font-size:26px}.xp-reg-qr-card{padding:13px!important}.xp-reg-proof-section{padding:13px}}
+
+/* Customer bank list */
+.xp-bank-list-panel{overflow:hidden}
+.xp-bank-table-wrap{width:100%;overflow-x:auto}
+.xp-bank-table{width:100%;border-collapse:collapse;min-width:570px;text-align:left}
+.xp-bank-table th{padding:13px 15px;color:#8fa7c0;font-size:10px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;border-bottom:1px solid #263c53;white-space:nowrap}
+.xp-bank-table td{padding:15px;border-bottom:1px solid #1d3045;color:#dce8f5;font-size:13px}
+.xp-bank-table tbody tr:last-child td{border-bottom:0}
+.xp-bank-table td:first-child{display:table-cell}
+.xp-bank-table td:first-child strong{font-weight:700;color:#eef5fc}
+.xp-bank-index{display:inline-block;min-width:25px;color:#829ab3;font-variant-numeric:tabular-nums}
+.xp-bank-limit{display:inline-flex;align-items:center;padding:6px 10px;border:1px solid #28415c;border-radius:8px;background:#10243a;color:#d8eaff;font-weight:700;white-space:nowrap}
+.xp-bank-disclaimer{margin:12px 0 0;color:#8298b0;font-size:11px;line-height:1.6}
+@media(max-width:600px){
+ .xp-bank-list-panel{padding:14px!important}
+ .xp-bank-table{min-width:0}
+ .xp-bank-table th{padding:10px 7px;font-size:9px;white-space:normal;line-height:1.35}
+ .xp-bank-table td{padding:12px 7px;font-size:11px}
+ .xp-bank-table td:first-child strong{font-size:11px}
+ .xp-bank-index{min-width:19px}
+ .xp-bank-limit{padding:5px 6px;font-size:10px}
+ .xp-bank-disclaimer{font-size:10px}
+}
