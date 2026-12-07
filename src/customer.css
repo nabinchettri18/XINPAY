@@ -835,3 +835,14 @@
 .xp-plan-card-head .xp-plan-bank-link{min-height:25px!important;padding:4px 8px!important;font-size:9px!important;line-height:1.1!important;border-radius:7px!important;font-weight:700!important}
 .xp-plan-card-head .xp-plan-bank-link:hover{background:#e8f0ff!important}
 .xp-plan-caption.xp-gaming-funds{color:#b4232d!important;font-size:12px!important;font-weight:700!important}
+
+/* Ensure Gaming Funds is clearly red on every plan card. */
+.xp-plan-card .xp-plan-caption.xp-gaming-funds{color:#b4232d!important;font-weight:700!important}
+/* Improve bank-list readability on the light customer portal surface. */
+.xp-bank-list-panel{background:#fff!important;color:#17253a!important}
+.xp-bank-table th{background:#f7f9fc!important;color:#526176!important;border-bottom:1px solid #dce3ec!important}
+.xp-bank-table td{color:#334155!important;border-bottom:1px solid #e2e8f0!important}
+.xp-bank-table td:first-child strong{color:#17253a!important}
+.xp-bank-index{color:#718096!important}
+.xp-bank-limit{background:#eef4fb!important;border:1px solid #d3dfed!important;color:#18324e!important}
+.xp-bank-disclaimer{color:#64748b!important}
