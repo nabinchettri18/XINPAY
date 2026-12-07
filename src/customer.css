@@ -824,3 +824,9 @@
 .xp-plan-bank-link:hover{background:#e8f0ff;border-color:#9ebce8;color:#174b98}
 .xp-plan-bank-link:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
 .xp-reference-card{padding-top:52px!important}
+
+/* Keep the Bank List shortcut visible in every subscription card header. */
+.xp-plan-card-head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;width:100%!important;min-width:0!important;margin:0 0 4px!important}
+.xp-plan-card-head .xp-plan-badge{margin:0!important;flex:0 1 auto!important;min-width:0!important}
+.xp-plan-card-head .xp-plan-bank-link{position:static!important;inset:auto!important;z-index:5!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important;min-height:30px!important;padding:6px 11px!important;border:1px solid #cbdcf3!important;border-radius:999px!important;background:#f3f7ff!important;color:#285da8!important;font:700 11px/1.2 inherit!important;letter-spacing:0!important;white-space:nowrap!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;cursor:pointer!important}
+.xp-plan-card-head .xp-plan-bank-link:hover{background:#e8f0ff!important;border-color:#9ebce8!important;color:#174b98!important}
