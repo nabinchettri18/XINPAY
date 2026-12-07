@@ -36,6 +36,10 @@ export default function App(){
   const [loading,setLoading]=useState(false);
   const [error,setError]=useState("");
   const [customers,setCustomers]=useState<Customer[]>([]);
+  const [newCustomer,setNewCustomer]=useState({name:"",email:"",password:""});
+  const [createCustomerBusy,setCreateCustomerBusy]=useState(false);
+  const [createCustomerMessage,setCreateCustomerMessage]=useState("");
+  const [createCustomerError,setCreateCustomerError]=useState("");
   const [proofs,setProofs]=useState<Proof[]>([]);
   const [topups,setTopups]=useState<Topup[]>([]);
   const [withdrawals,setWithdrawals]=useState<Withdrawal[]>([]);
@@ -65,6 +69,18 @@ export default function App(){
     setLastUpdated(new Date().toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"}));
     setLoading(false);
   },[]);
+  const createCustomer=async(e:React.FormEvent)=>{
+    e.preventDefault();setCreateCustomerBusy(true);setCreateCustomerMessage("");setCreateCustomerError("");
+    try{
+      const {data,error}=await supabase.functions.invoke("admin-create-customer",{body:{name:newCustomer.name.trim(),email:newCustomer.email.trim(),password:newCustomer.password}});
+      if(error)throw new Error(error.message||"Could not create customer account.");
+      if(data?.error)throw new Error(data.error);
+      setCreateCustomerMessage("Account created. A verification email has been sent to "+newCustomer.email.trim()+".");
+      setNewCustomer({name:"",email:"",password:""});
+      await loadCustomers();
+    }catch(err){setCreateCustomerError(err instanceof Error?err.message:"Customer account creation failed.");}
+    finally{setCreateCustomerBusy(false);}
+  };
   const loadCustomers=useCallback(async()=>{
     setLoading(true);setError("");
     const {data,error}=await supabase.rpc("admin_list_referral_accounts",{p_search:query.trim()});
@@ -111,7 +127,20 @@ export default function App(){
         <QueueRow title="Subscription payment proofs" count={pendingProofs.length} route="/admin236794/proofs" icon={FileCheck}/><QueueRow title="Wallet top-ups" count={pendingTopups.length} route="/admin236794/topups" icon={Wallet}/><QueueRow title="Withdrawal requests" count={pendingWithdrawals.length} route="/admin236794/withdrawals" icon={ArrowUpRight}/><div className="activity-footer"><ShieldCheck size={16}/> Approvals require independent bank-credit verification</div>
       </div><div className="panel activity-panel"><div className="panel-heading"><div><h2>System snapshot</h2><p>Operational data</p></div></div><div className="status-row"><span className="status-dot green"/><div><strong>Admin security</strong><small>Allowlist + MFA gate</small></div><span className="status-label">Enabled</span></div><div className="status-row"><span className="status-dot green"/><div><strong>Database</strong><small>Live Supabase records</small></div><span className="status-label">Connected</span></div><div className="status-row"><span className="status-dot amber"/><div><strong>Payment confirmation</strong><small>Manual bank-credit checks</small></div><span className="status-label warning">Manual</span></div><div className="activity-footer"><RefreshCw size={15}/> Last refresh {lastUpdated||"—"}</div></div></section>
       <section className="panel transactions-panel"><div className="panel-heading"><div><h2>Recent activity</h2><p>Latest submitted/reviewed payment and withdrawal records</p></div><button className="secondary-button" onClick={loadOverview}>Refresh</button></div><ActivityTable rows={recent}/></section>
-    </>:active==="Customers"?<section className="panel transactions-panel"><div className="panel-heading transaction-heading"><div><h2>Customer directory</h2><p>Admin RPC results · account and referral overview</p></div><div className="table-actions"><div className="search-field"><Search size={16}/><input placeholder="Search name, email or customer ID" value={query} onChange={e=>setQuery(e.target.value)}/></div><button className="secondary-button" onClick={loadCustomers}>Search</button></div></div><div className="table-wrap"><table><thead><tr><th>Customer</th><th>Customer ID</th><th>Referral link</th><th>Referrals</th><th>Qualified</th><th>Rewarded</th></tr></thead><tbody>{customers.map(c=><tr key={c.customer_id}><td><strong>{c.full_name||"Customer"}</strong><small>{c.email||"Email unavailable"}</small></td><td className="id-cell">{c.customer_id}</td><td>{c.referral_code&&!c.link_revoked_at?"Active":c.link_revoked_at?"Revoked":"Not assigned"}</td><td>{c.referral_count||0}</td><td>{c.qualified_count||0}</td><td>{money(Number(c.rewarded_minor||0))}</td></tr>)}</tbody></table>{!loading&&customers.length===0&&<div className="no-results">No customer accounts returned.</div>}</div></section>
+    </>:active==="Customers"?<>
+    <section className="panel create-customer-panel">
+      <div className="panel-heading"><div><h2>Add customer account</h2><p>Create login credentials and send an email verification invitation.</p></div></div>
+      <form className="create-customer-form" onSubmit={createCustomer}>
+        <label>Customer name<input required minLength={2} maxLength={100} autoComplete="name" placeholder="Full name" value={newCustomer.name} onChange={e=>setNewCustomer(v=>({...v,name:e.target.value}))}/></label>
+        <label>Email address<input required type="email" autoComplete="email" placeholder="customer@gmail.com" value={newCustomer.email} onChange={e=>setNewCustomer(v=>({...v,email:e.target.value}))}/></label>
+        <label>Password<input required type="password" minLength={8} maxLength={72} autoComplete="new-password" placeholder="Minimum 8 characters" value={newCustomer.password} onChange={e=>setNewCustomer(v=>({...v,password:e.target.value}))}/></label>
+        <button className="secondary-button create-customer-submit" type="submit" disabled={createCustomerBusy}>{createCustomerBusy?"Creating account…":"Add Account"}</button>
+      </form>
+      {createCustomerMessage&&<div className="create-customer-success">{createCustomerMessage} The customer can sign in after verifying the email.</div>}
+      {createCustomerError&&<div className="proof-error">{createCustomerError}</div>}
+      <p className="create-customer-note">The password is stored securely by Supabase Auth. It is not included in the verification email or customer directory.</p>
+    </section>
+    <section className="panel transactions-panel"><div className="panel-heading transaction-heading"><div><h2>Customer directory</h2><p>Admin RPC results · account and referral overview</p></div><div className="table-actions"><div className="search-field"><Search size={16}/><input placeholder="Search name, email or customer ID" value={query} onChange={e=>setQuery(e.target.value)}/></div><button className="secondary-button" onClick={loadCustomers}>Search</button></div></div><div className="table-wrap"><table><thead><tr><th>Customer</th><th>Customer ID</th><th>Referral link</th><th>Referrals</th><th>Qualified</th><th>Rewarded</th></tr></thead><tbody>{customers.map(c=><tr key={c.customer_id}><td><strong>{c.full_name||"Customer"}</strong><small>{c.email||"Email unavailable"}</small></td><td className="id-cell">{c.customer_id}</td><td>{c.referral_code&&!c.link_revoked_at?"Active":c.link_revoked_at?"Revoked":"Not assigned"}</td><td>{c.referral_count||0}</td><td>{c.qualified_count||0}</td><td>{money(Number(c.rewarded_minor||0))}</td></tr>)}</tbody></table>{!loading&&customers.length===0&&<div className="no-results">No customer accounts returned.</div>}</div></section></>
     :active==="Audit Logs"?<section className="panel transactions-panel"><div className="panel-heading"><div><h2>Audit trail</h2><p>Latest recorded administrative and system events</p></div><button className="secondary-button" onClick={loadOverview}>Refresh</button></div><div className="table-wrap"><table><thead><tr><th>Time</th><th>Action</th><th>Target</th><th>Actor</th><th>Request ID</th></tr></thead><tbody>{audit.map(a=><tr key={a.id}><td className="date-cell">{stamp(a.created_at)}</td><td>{a.action}</td><td>{a.target||"—"}</td><td className="id-cell">{a.actor_id||"System"}</td><td className="id-cell">{a.request_id||"—"}</td></tr>)}</tbody></table>{audit.length===0&&<div className="no-results">No audit events available.</div>}</div></section>
     :active==="Subscription Pricing"?<PlanPricing/>:active==="Payment Settings"?<PaymentSettings/>:active==="Support"?<section className="panel transactions-panel">
       <div className="panel-heading">
