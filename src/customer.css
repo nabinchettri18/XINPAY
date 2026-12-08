@@ -1044,3 +1044,62 @@
 .xp-gaming-page .xp-gaming-checkout input{min-height:48px!important;border-radius:11px!important;font-size:15px!important}
 .xp-gaming-page .xp-gaming-checkout>label small{font-size:11px!important;font-weight:500!important;color:#7b8798!important}
 .xp-gaming-page .xp-gaming-checkout .xp-primary{width:100%!important;min-height:52px!important;border-radius:12px!important;font-weight:750!important}
+
+/* Premium gold treatment for the separate Gaming Fund card. */
+.xp-overview-plans .xp-active-gaming-card{
+ position:relative!important;overflow:hidden!important;
+ padding:22px!important;border:1px solid #b9822d!important;
+ border-radius:24px!important;
+ background:
+  radial-gradient(ellipse at 88% 10%,rgba(238,190,91,.20),transparent 42%),
+  radial-gradient(ellipse at 8% 100%,rgba(181,120,34,.17),transparent 38%),
+  linear-gradient(135deg,#17130d 0%,#302213 48%,#17130d 100%)!important;
+ box-shadow:0 14px 34px rgba(111,75,24,.20),inset 0 1px 0 rgba(255,230,170,.25)!important;
+ color:#fff4d8!important;
+}
+.xp-overview-plans .xp-active-gaming-card:before{
+ content:"";position:absolute;inset:0;pointer-events:none;opacity:.42;
+ background:repeating-linear-gradient(118deg,transparent 0 18px,rgba(255,210,120,.035) 19px 20px,transparent 21px 38px);
+}
+.xp-overview-plans .xp-active-gaming-card>*{position:relative;z-index:1}
+.xp-overview-plans .xp-active-gaming-card .xp-plan-badge{
+ color:#f8dfaa!important;background:rgba(255,219,151,.10)!important;
+ border:1px solid rgba(228,177,83,.45)!important;
+}
+.xp-overview-plans .xp-active-gaming-card .xp-plan-badge:first-child{
+ color:#281a08!important;background:linear-gradient(135deg,#ffe8a6,#d9a13d)!important;
+ border-color:#f3d28c!important;font-weight:850!important;
+}
+.xp-overview-plans .xp-active-gaming-card .xp-active-gaming-icon{
+ display:grid!important;place-items:center!important;width:54px!important;height:54px!important;
+ border-radius:16px!important;color:#ffcf70!important;
+ background:linear-gradient(145deg,rgba(255,211,119,.25),rgba(168,108,26,.15))!important;
+ border:1px solid rgba(242,193,99,.65)!important;
+}
+.xp-overview-plans .xp-active-gaming-card .xp-plan-name{color:#fff1d2!important;font-size:24px!important;font-weight:850!important}
+.xp-overview-plans .xp-active-gaming-card .xp-active-gaming-amount{
+ display:block!important;margin:4px 0!important;color:#ffe3a3!important;
+ font-size:clamp(34px,8vw,42px)!important;font-weight:900!important;letter-spacing:-.04em!important;
+}
+.xp-overview-plans .xp-active-gaming-card .xp-active-plan-type{color:#d9c7a5!important}
+.xp-overview-plans .xp-gaming-benefits{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;margin-top:14px!important;
+}
+.xp-overview-plans .xp-gaming-benefits span{
+ display:flex!important;align-items:center!important;gap:8px!important;min-width:0!important;
+ padding:12px 10px!important;border-radius:13px!important;
+ color:#ffedc8!important;background:rgba(255,205,113,.09)!important;
+ border:1px solid rgba(221,166,74,.35)!important;font-size:13px!important;font-weight:750!important;
+}
+.xp-overview-plans .xp-gaming-benefits svg{flex:0 0 auto!important;color:#f3bd58!important}
+.xp-overview-plans .xp-active-gaming-card .xp-plan-select{
+ display:flex!important;align-items:center!important;justify-content:center!important;gap:9px!important;
+ min-height:54px!important;margin-top:18px!important;border-radius:13px!important;
+ color:#261a08!important;background:linear-gradient(105deg,#ffe6a0,#d99b31)!important;
+ border:1px solid #f2cb78!important;font-weight:850!important;
+ box-shadow:0 5px 15px rgba(194,132,38,.22)!important;
+}
+@media(max-width:420px){
+ .xp-overview-plans .xp-active-gaming-card{padding:18px!important}
+ .xp-overview-plans .xp-gaming-benefits span{font-size:12px!important;padding:10px 8px!important}
+}
