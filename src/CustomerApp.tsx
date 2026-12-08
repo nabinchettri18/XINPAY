@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { loadPaymentConfig, subscribePaymentConfig, type PaymentConfig } from "./paymentConfig";
-import { Activity, ArrowDownLeft, ArrowUpRight, Bell, ChevronRight, CircleHelp, CreditCard, Eye, EyeOff, Home, LogOut, Plus, Search, Settings, ShieldCheck, Wallet, X, Menu, ReceiptText, FileImage, Clock3, Gift, Copy, Users } from "lucide-react";
+import { Activity, ArrowDownLeft, ArrowUpRight, Bell, ChevronRight, CircleHelp, CreditCard, Eye, EyeOff, Home, LogOut, Plus, Search, Settings, ShieldCheck, Wallet, X, Menu, ReceiptText, FileImage, Clock3, Gift, Copy, Users, Gamepad2 } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 import { supabase } from "./paymentConfig";
 import EasePayLogo from "./EasePayLogo";
