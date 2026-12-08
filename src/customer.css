@@ -956,3 +956,11 @@
  .xp-gaming-panel>.xp-gaming-back,
  .xp-gaming-panel>button.xp-gaming-back.xp-secondary{left:15px!important;right:auto!important}
 }
+
+.xp-active-gaming-card{cursor:pointer!important;min-height:205px!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important}
+.xp-active-gaming-card:focus-visible{outline:3px solid rgba(37,99,235,.28)!important;outline-offset:3px!important}
+.xp-active-gaming-content{display:grid!important;justify-items:start!important;gap:9px!important;margin:12px 0 18px!important}
+.xp-active-gaming-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:#eef4ff;color:#2563eb}
+.xp-active-gaming-content .xp-plan-name{font-size:25px!important;font-weight:800!important;color:#17243b!important}
+.xp-active-plan-type{font-size:14px!important;color:#64748b!important;font-weight:600!important}
+.xp-active-gaming-card .xp-plan-select{display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important}
