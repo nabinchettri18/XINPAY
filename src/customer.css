@@ -1112,3 +1112,124 @@
  -webkit-text-fill-color:transparent!important;
  text-shadow:0 1px 0 rgba(255,255,255,.25)!important;
 }
+
+
+/* Gaming Fund options — premium subscription-card treatment */
+.xp-shell .xp-gaming-fund-options .xp-gaming-fund-option{
+  background:linear-gradient(145deg,#ffffff 0%,#fffefa 100%)!important;
+  color:#17243a!important;
+  border:1px solid #e7d6b4!important;
+  border-radius:20px!important;
+  padding:22px!important;
+  min-height:unset!important;
+  box-shadow:0 8px 24px rgba(23,36,58,.055),inset 0 1px 0 rgba(255,255,255,.95)!important;
+  display:flex!important;
+  flex-direction:column!important;
+  gap:0!important;
+  overflow:hidden;
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease!important;
+}
+.xp-shell .xp-gaming-fund-options .xp-gaming-fund-option:before{
+  content:"";
+  position:absolute;
+  top:0;left:22px;right:22px;height:3px;
+  border-radius:0 0 5px 5px;
+  background:linear-gradient(90deg,#c49a52,#ead8b5,#c49a52);
+}
+.xp-shell .xp-gaming-fund-options .xp-gaming-fund-option:hover{
+  transform:translateY(-3px)!important;
+  border-color:#d4b77f!important;
+  box-shadow:0 15px 32px rgba(23,36,58,.09)!important;
+}
+.xp-shell .xp-gaming-fund-options .xp-gaming-fund-option .xp-plan-card-head{margin:0 0 16px!important}
+.xp-shell .xp-gaming-fund-options .xp-gaming-fund-option .xp-plan-badge{
+  display:inline-flex!important;
+  align-items:center;
+  border-radius:999px!important;
+  padding:8px 13px!important;
+  margin:0!important;
+  font-size:10px!important;
+  letter-spacing:.09em!important;
+  font-weight:850!important;
+  color:#245db4!important;
+  background:#edf4ff!important;
+  border:1px solid #d4e3fb!important;
+}
+.xp-shell .xp-gaming-fund-options .xp-gaming-fund-option .xp-plan-name{
+  display:block!important;
+  margin:0 0 9px!important;
+  color:#17243a!important;
+  font-size:clamp(21px,4.8vw,25px)!important;
+  line-height:1.2!important;
+  font-weight:850!important;
+  letter-spacing:-.035em!important;
+}
+.xp-shell .xp-gaming-fund-options .xp-gaming-fund-option .xp-active-gaming-amount{
+  display:block!important;
+  margin:0 0 5px!important;
+  font-size:clamp(27px,6vw,33px)!important;
+  line-height:1.15!important;
+  font-weight:900!important;
+  letter-spacing:-.045em!important;
+  font-variant-numeric:tabular-nums!important;
+  color:#bd8b36!important;
+  background:linear-gradient(100deg,#a97825 0%,#dfbd76 48%,#a97825 100%)!important;
+  -webkit-background-clip:text!important;
+  background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;
+}
+.xp-shell .xp-gaming-fund-options .xp-gaming-fund-option .xp-plan-features{
+  display:grid!important;
+  grid-template-columns:1fr 1fr!important;
+  gap:10px 14px!important;
+  margin:18px 0 20px!important;
+  padding:0!important;
+}
+.xp-shell .xp-gaming-fund-options .xp-gaming-fund-option .xp-plan-features li{
+  padding-left:23px!important;
+  font-size:12px!important;
+  line-height:1.45!important;
+  color:#526176!important;
+}
+.xp-shell .xp-gaming-fund-options .xp-gaming-fund-option .xp-plan-features li:before{
+  width:17px!important;height:17px!important;
+  top:0!important;
+  background:#eaf2ff!important;
+  color:#2563eb!important;
+  font-size:10px!important;
+}
+.xp-shell .xp-gaming-fund-options .xp-gaming-fund-option button.xp-plan-select{
+  display:flex!important;
+  justify-content:center!important;
+  align-items:center!important;
+  gap:8px!important;
+  width:100%!important;
+  min-height:49px!important;
+  margin-top:auto!important;
+  padding:13px 16px!important;
+  border:1px solid #2563eb!important;
+  border-radius:11px!important;
+  background:linear-gradient(135deg,#2563eb,#1d4ed8)!important;
+  color:#fff!important;
+  font-size:13px!important;
+  line-height:1.2!important;
+  font-weight:800!important;
+  letter-spacing:.01em!important;
+  box-shadow:0 5px 12px rgba(37,99,235,.18)!important;
+  opacity:1!important;
+  text-shadow:none!important;
+}
+.xp-shell .xp-gaming-fund-options .xp-gaming-fund-option button.xp-plan-select:hover{
+  background:linear-gradient(135deg,#1d4ed8,#1e40af)!important;
+  color:#fff!important;
+  transform:translateY(-1px);
+}
+@media(max-width:700px){
+ .xp-shell .xp-gaming-fund-options .xp-gaming-fund-option{padding:21px 19px!important;border-radius:19px!important}
+ .xp-shell .xp-gaming-fund-options .xp-gaming-fund-option .xp-plan-name{font-size:23px!important}
+ .xp-shell .xp-gaming-fund-options .xp-gaming-fund-option .xp-plan-features{gap:10px 8px!important}
+ .xp-shell .xp-gaming-fund-options .xp-gaming-fund-option .xp-plan-features li{font-size:11px!important}
+}
+@media(max-width:380px){
+ .xp-shell .xp-gaming-fund-options .xp-gaming-fund-option .xp-plan-features{grid-template-columns:1fr!important}
+}
