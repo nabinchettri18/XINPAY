@@ -913,3 +913,18 @@
 .xp-gaming-page>.xp-gaming-back svg{color:#315b9b!important;stroke:#315b9b!important;opacity:1!important}
 .xp-gaming-page>.xp-gaming-back:hover{background:#f5f8fd!important;color:#1e40af!important}
 .xp-gaming-page>.xp-gaming-back:focus-visible{outline:3px solid rgba(37,99,235,.22)!important;outline-offset:2px!important}
+
+/* Place dashboard navigation inside the Gaming Fund card as a compact contextual control. */
+.xp-gaming-panel>.xp-gaming-back,
+.xp-gaming-panel>button.xp-gaming-back.xp-secondary{
+ display:inline-flex!important;align-self:flex-start!important;align-items:center!important;justify-content:center!important;gap:8px!important;
+ width:auto!important;min-width:0!important;max-width:max-content!important;height:38px!important;min-height:38px!important;
+ margin:0 0 22px auto!important;padding:0 13px!important;
+ border:1px solid #dbe6f5!important;border-radius:10px!important;
+ background:#f1f6ff!important;background-image:none!important;
+ color:#315b9b!important;-webkit-text-fill-color:#315b9b!important;
+ font-size:12px!important;font-weight:700!important;line-height:1!important;
+ box-shadow:none!important;opacity:1!important;filter:none!important;text-shadow:none!important;
+}
+.xp-gaming-panel>.xp-gaming-back svg{width:15px!important;height:15px!important;color:#315b9b!important;stroke:#315b9b!important}
+.xp-gaming-panel>.xp-gaming-back:hover{background:#e8f0ff!important;border-color:#c9d9f2!important}
