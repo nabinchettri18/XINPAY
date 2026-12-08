@@ -846,3 +846,10 @@
 .xp-bank-index{color:#718096!important}
 .xp-bank-limit{background:#eef4fb!important;border:1px solid #d3dfed!important;color:#18324e!important}
 .xp-bank-disclaimer{color:#64748b!important}
+
+/* Plan-specific Gaming Fund navigation */
+.xp-plan-card .xp-gaming-fund-link{display:inline-flex;align-items:center;gap:5px;width:max-content;max-width:100%;padding:0;border:0;background:transparent;cursor:pointer;text-align:left;font:inherit;color:#b4232d!important;font-weight:700!important}
+.xp-plan-card .xp-gaming-fund-link:hover{text-decoration:underline}
+.xp-plan-card .xp-gaming-fund-link:focus-visible{outline:2px solid #2563eb;outline-offset:4px;border-radius:4px}
+
+.xp-gaming-page{width:100%;max-width:860px;margin:0 auto;display:grid;gap:16px}.xp-gaming-back{display:inline-flex;align-items:center;gap:8px;width:max-content}.xp-gaming-panel{padding:clamp(22px,5vw,38px)!important;background:#fff!important;color:#17243b!important}.xp-gaming-icon{width:54px;height:54px;display:grid;place-items:center;border-radius:16px;background:#eef4ff;color:#2563eb;margin-bottom:18px}.xp-gaming-panel .xp-eyebrow{font-size:11px;font-weight:800;letter-spacing:.13em;color:#64748b}.xp-gaming-panel h1{margin:8px 0;color:#17243b;font-size:clamp(26px,5vw,36px)}.xp-gaming-plan{margin:0 0 24px;color:#64748b;font-size:14px}.xp-gaming-amount-label{color:#64748b;font-size:13px}.xp-gaming-amount{display:block;margin:8px 0 24px;color:#17243b;font-size:clamp(32px,7vw,48px);letter-spacing:-1px}.xp-gaming-info{display:flex;align-items:flex-start;gap:10px;padding:14px;border:1px solid #dbeafe;background:#f5f8ff;border-radius:13px;color:#315b9b;font-size:12px;line-height:1.6;margin-bottom:18px}.xp-gaming-info svg{flex:0 0 auto}
