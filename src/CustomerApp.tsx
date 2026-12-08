@@ -133,7 +133,7 @@ export default function CustomerApp() {
   if(!authReady)return <div className="xp-auth-loading">Loading secure EasePay portal…</div>;
   if(!authUser)return <CustomerAuth/>;
   if(!(authUser.metadata?.full_name||authUser.metadata?.name))return <CustomerSetup name={setupName} setName={setSetupName} busy={setupBusy} error={setupError} submit={async(e:any)=>{e.preventDefault();setSetupBusy(true);setSetupError("");const {data,error}=await supabase.auth.updateUser({data:{full_name:setupName.trim(),name:setupName.trim()}});if(error)setSetupError(error.message);else setAuthUser({id:authUser.id,email:authUser.email,metadata:data.user.user_metadata});setSetupBusy(false);}}/>;
-  const gamingFundMatch=window.location.pathname.match(/^\/customer\/gaming-fund\/(starter|business|premium)$/);if(gamingFundMatch)return <GamingFundPage planKey={gamingFundMatch[1] as "starter"|"business"|"premium"} onBack={()=>{window.history.pushState({},"","/customer/dashboard");window.dispatchEvent(new PopStateEvent("popstate"));}}/>;
+  const gamingFundMatch=window.location.pathname.match(/^\/customer\/gaming-fund\/(starter|business|premium)$/);if(gamingFundMatch)return <GamingFundPage planKey={gamingFundMatch[1] as "starter"|"business"|"premium"} onBack={()=>{window.history.pushState({},"","/customer/dashboard");window.dispatchEvent(new PopStateEvent("popstate"));}} onBankList={()=>{window.history.pushState({},"","/banklist");window.dispatchEvent(new PopStateEvent("popstate"));}}/>;
   return <div className="xp-shell">
     <aside className="xp-sidebar">
       <div className="xp-brand"><EasePayLogo inverse /></div>
