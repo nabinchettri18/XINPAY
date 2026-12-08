@@ -1,0 +1,1 @@
+alter table public.subscription_plans add column if not exists gaming_fund_minor bigint not null default 0;
