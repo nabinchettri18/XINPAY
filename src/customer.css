@@ -943,3 +943,16 @@
 }
 .xp-gaming-panel>.xp-gaming-back svg{width:14px!important;height:14px!important;flex:none!important;color:#315b9b!important;stroke:#315b9b!important}
 @media(max-width:380px){.xp-gaming-panel{padding-top:70px!important}.xp-gaming-panel>.xp-gaming-back{top:15px!important;right:15px!important}}
+
+/* Align Gaming Fund back-to-dashboard control to the left edge of the card. */
+.xp-gaming-panel>.xp-gaming-back,
+.xp-gaming-panel>button.xp-gaming-back.xp-secondary{
+ right:auto!important;
+ left:18px!important;
+ margin-left:0!important;
+ margin-right:auto!important;
+}
+@media(max-width:380px){
+ .xp-gaming-panel>.xp-gaming-back,
+ .xp-gaming-panel>button.xp-gaming-back.xp-secondary{left:15px!important;right:auto!important}
+}
