@@ -1021,3 +1021,26 @@
  outline:2px solid rgba(4,120,87,.35)!important;
  outline-offset:2px!important;
 }
+
+/* Simplified Gaming Fund checkout card. */
+.xp-gaming-page .xp-gaming-checkout{
+ margin-top:22px!important;padding:clamp(16px,4vw,22px)!important;
+ border:1px solid #dbe4f0!important;border-radius:20px!important;
+ background:#fff!important;box-shadow:0 8px 24px rgba(24,48,84,.055)!important;
+ gap:15px!important;
+}
+.xp-gaming-page .xp-gaming-checkout-head{align-items:center!important}
+.xp-gaming-page .xp-gaming-checkout-head h2{margin:0!important;font-size:22px!important;font-weight:800!important;letter-spacing:-.025em!important;color:#17243b!important}
+.xp-gaming-page .xp-gaming-close{width:36px!important;height:36px!important;display:grid!important;place-items:center!important;border:1px solid #e2e8f0!important;border-radius:50%!important;background:#fff!important;color:#64748b!important}
+.xp-gaming-page .xp-gaming-checkout-amount{display:block!important;margin:0!important;font-size:clamp(30px,7vw,38px)!important;line-height:1.1!important;font-weight:850!important;letter-spacing:-.035em!important;color:#17243b!important}
+.xp-gaming-page .xp-gaming-methods{gap:10px!important}
+.xp-gaming-page .xp-gaming-methods button{min-height:52px!important;padding:11px!important;border-radius:12px!important;font-size:15px!important}
+.xp-gaming-page .xp-gaming-payto{padding:18px 14px!important;gap:10px!important;border-radius:16px!important;background:#fbfdff!important}
+.xp-gaming-page .xp-gaming-payto>svg{width:min(100%,190px)!important;height:auto!important}
+.xp-gaming-page .xp-gaming-payto>strong{font-size:15px!important;font-weight:750!important;color:#26364d!important}
+.xp-gaming-page .xp-gaming-payto>span{font-size:14px!important;color:#53657c!important}
+.xp-gaming-page .xp-gaming-payto>button{min-height:40px!important;border-radius:10px!important}
+.xp-gaming-page .xp-gaming-checkout>label{gap:7px!important;font-size:13px!important;font-weight:750!important;color:#34445b!important}
+.xp-gaming-page .xp-gaming-checkout input{min-height:48px!important;border-radius:11px!important;font-size:15px!important}
+.xp-gaming-page .xp-gaming-checkout>label small{font-size:11px!important;font-weight:500!important;color:#7b8798!important}
+.xp-gaming-page .xp-gaming-checkout .xp-primary{width:100%!important;min-height:52px!important;border-radius:12px!important;font-weight:750!important}
