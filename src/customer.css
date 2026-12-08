@@ -997,3 +997,27 @@
 
 .xp-overview-plans .xp-panel-heading h3:has(strong){font-weight:900!important;letter-spacing:-.035em!important;color:#17243b!important}
 .xp-overview-plans .xp-panel-heading h3 strong{font-weight:900!important}
+
+/* Active panel status: keep the dismiss control visually integrated with the green banner. */
+.xp-shell .xp-info-banner.active>button,
+.xp-shell .xp-info-banner.success>button{
+ background:transparent!important;
+ border:0!important;
+ box-shadow:none!important;
+ outline:0!important;
+ color:#047857!important;
+ border-radius:50%!important;
+ width:34px!important;height:34px!important;
+ padding:0!important;
+ display:grid!important;place-items:center!important;
+}
+.xp-shell .xp-info-banner.active>button:hover,
+.xp-shell .xp-info-banner.success>button:hover{
+ background:rgba(4,120,87,.08)!important;
+ border:0!important;
+}
+.xp-shell .xp-info-banner.active>button:focus-visible,
+.xp-shell .xp-info-banner.success>button:focus-visible{
+ outline:2px solid rgba(4,120,87,.35)!important;
+ outline-offset:2px!important;
+}
