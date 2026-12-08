@@ -882,3 +882,17 @@
 .xp-gaming-panel .xp-gaming-refresh-card small{font-size:11px!important;font-weight:400!important;color:#748196!important}
 .xp-gaming-panel .xp-gaming-refresh-card:disabled{opacity:.65!important;cursor:wait!important}
 @media(max-width:380px){.xp-gaming-panel .xp-gaming-bank-button{min-width:102px!important;padding:0 10px!important}.xp-gaming-panel .xp-gaming-pay-button{padding:0 10px!important;font-size:13px!important}}
+
+/* Final Gaming Fund card layout: allocation is its own card; refresh is a small corner icon. */
+.xp-gaming-panel{padding:clamp(20px,4.5vw,34px)!important;border-radius:22px!important}
+.xp-gaming-allocation-card{position:relative;display:block;margin:22px 0 20px;padding:20px 18px 22px;border:1px solid #dce6f2;border-radius:17px;background:linear-gradient(145deg,#fbfdff 0%,#f3f7ff 100%);box-shadow:0 5px 18px rgba(28,55,95,.045)}
+.xp-gaming-allocation-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.xp-gaming-allocation-head .xp-gaming-amount-label{font-size:13px;font-weight:650;color:#65758b}
+.xp-gaming-panel .xp-gaming-refresh-icon{width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;padding:0!important;display:inline-grid!important;place-items:center!important;border:1px solid #d3dfef!important;border-radius:10px!important;background:#fff!important;color:#2563eb!important;box-shadow:0 2px 6px rgba(30,60,100,.05)!important;opacity:1!important}
+.xp-gaming-panel .xp-gaming-refresh-icon:disabled{opacity:.5!important}
+.xp-gaming-allocation-card .xp-gaming-amount{margin:0!important;font-size:clamp(34px,8vw,46px)!important;line-height:1.12!important;color:#14243a!important}
+.xp-gaming-panel .xp-gaming-info{margin:0 0 18px!important}
+.xp-gaming-panel .xp-gaming-actions{margin:18px 0 0!important}
+.xp-gaming-panel .xp-gaming-bank-button{min-width:108px!important;min-height:42px!important;font-size:12px!important}
+.xp-gaming-panel .xp-gaming-pay-button{min-height:48px!important}
+.xp-gaming-refresh-card{display:none!important}
