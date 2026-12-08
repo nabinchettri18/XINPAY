@@ -14,6 +14,7 @@ declare v_user uuid:=auth.uid(); v_plan public.subscription_plans%rowtype; v_cfg
 begin
  if v_user is null then raise exception 'authentication_required' using errcode='42501'; end if;
  if p_plan_key not in ('starter','business','premium') then raise exception 'invalid_plan' using errcode='22023'; end if;
+ if not exists(select 1 from public.subscription_payment_requests s where s.customer_id=v_user and s.plan_key=p_plan_key and s.status='approved') then raise exception 'active_subscription_for_plan_required' using errcode='42501'; end if;
  select * into v_plan from public.subscription_plans where plan_key=p_plan_key and enabled=true;
  if not found then raise exception 'plan_not_available'; end if;
  if v_plan.gaming_fund_minor<=0 then raise exception 'gaming_fund_not_configured'; end if;
