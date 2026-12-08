@@ -928,3 +928,18 @@
 }
 .xp-gaming-panel>.xp-gaming-back svg{width:15px!important;height:15px!important;color:#315b9b!important;stroke:#315b9b!important}
 .xp-gaming-panel>.xp-gaming-back:hover{background:#e8f0ff!important;border-color:#c9d9f2!important}
+
+/* Pin Back to dashboard as a small floating control in the main card's top-right corner. */
+.xp-gaming-panel{position:relative!important;padding-top:76px!important}
+.xp-gaming-panel>.xp-gaming-back,
+.xp-gaming-panel>button.xp-gaming-back.xp-secondary{
+ position:absolute!important;top:18px!important;right:18px!important;left:auto!important;bottom:auto!important;
+ display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;gap:7px!important;
+ width:max-content!important;max-width:calc(100% - 36px)!important;min-width:0!important;height:36px!important;min-height:36px!important;
+ margin:0!important;padding:0 11px!important;white-space:nowrap!important;
+ border:1px solid #dbe6f5!important;border-radius:9px!important;background:#f1f6ff!important;background-image:none!important;
+ color:#315b9b!important;-webkit-text-fill-color:#315b9b!important;font-size:11px!important;font-weight:700!important;line-height:1!important;
+ box-shadow:none!important;opacity:1!important;filter:none!important;text-shadow:none!important;transform:none!important;
+}
+.xp-gaming-panel>.xp-gaming-back svg{width:14px!important;height:14px!important;flex:none!important;color:#315b9b!important;stroke:#315b9b!important}
+@media(max-width:380px){.xp-gaming-panel{padding-top:70px!important}.xp-gaming-panel>.xp-gaming-back{top:15px!important;right:15px!important}}
