@@ -985,3 +985,12 @@
 .xp-gaming-page .xp-gaming-error>svg{flex:0 0 auto!important;margin-top:1px!important;color:#c44949!important}
 .xp-gaming-page .xp-gaming-error strong{display:block!important;margin:0 0 4px!important;color:#842f2f!important;font-size:14px!important;font-weight:750!important}
 .xp-gaming-page .xp-gaming-error p{margin:0!important;color:#8f4545!important;font-size:13px!important;line-height:1.55!important;overflow-wrap:anywhere!important}
+
+/* Active Gaming Fund summary card: show allocation amount as the primary value. */
+.xp-overview-plans .xp-panel-heading:has(.xp-eyebrow){align-items:flex-start}
+.xp-overview-plans .xp-panel-heading h3{letter-spacing:-.025em}
+.xp-active-gaming-card{padding:22px!important;gap:0!important}
+.xp-active-gaming-card .xp-active-gaming-content{gap:8px!important;margin:18px 0 20px!important}
+.xp-active-gaming-card .xp-active-gaming-amount{display:block!important;margin:2px 0 3px!important;font-size:clamp(32px,7vw,42px)!important;line-height:1.08!important;letter-spacing:-.04em!important;font-weight:850!important;color:#17243b!important;font-variant-numeric:tabular-nums!important}
+.xp-active-gaming-card .xp-active-plan-type{font-size:14px!important}
+.xp-overview-plans .xp-panel-heading .xp-plan-count{display:none}
