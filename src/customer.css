@@ -994,3 +994,6 @@
 .xp-active-gaming-card .xp-active-gaming-amount{display:block!important;margin:2px 0 3px!important;font-size:clamp(32px,7vw,42px)!important;line-height:1.08!important;letter-spacing:-.04em!important;font-weight:850!important;color:#17243b!important;font-variant-numeric:tabular-nums!important}
 .xp-active-gaming-card .xp-active-plan-type{font-size:14px!important}
 .xp-overview-plans .xp-panel-heading .xp-plan-count{display:none}
+
+.xp-overview-plans .xp-panel-heading h3:has(strong){font-weight:900!important;letter-spacing:-.035em!important;color:#17243b!important}
+.xp-overview-plans .xp-panel-heading h3 strong{font-weight:900!important}
