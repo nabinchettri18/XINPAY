@@ -12,6 +12,8 @@ export default async function handler(req:VercelRequest,res:VercelResponse){
   const {data:{user},error:userError}=await admin.auth.getUser(bearer);
   if(userError||!user)return json(res,401,{error:"Your verification session is invalid. Request a new OTP."});
   if(!user.email_confirmed_at)return json(res,403,{error:"Verify your email address before paying the registration fee."});
+  const {error:metadataError}=await admin.auth.admin.updateUserById(user.id,{app_metadata:{...user.app_metadata,registration_fee_required:true}});
+  if(metadataError)return json(res,500,{error:"Could not secure your registration approval status."});
   const fullName=String(user.user_metadata?.full_name||user.user_metadata?.name||"").trim();
   const email=String(user.email||"").trim().toLowerCase();
   const referralCode=String(user.user_metadata?.referral_code||"").trim().toUpperCase();
