@@ -73,7 +73,18 @@ export default function App(){
     e.preventDefault();setCreateCustomerBusy(true);setCreateCustomerMessage("");setCreateCustomerError("");
     try{
       const {data,error}=await supabase.functions.invoke("admin-create-customer",{body:{name:newCustomer.name.trim(),email:newCustomer.email.trim(),password:newCustomer.password}});
-      if(error)throw new Error(error.message||"Could not create customer account.");
+      if(error){
+        let message=error.message||"Could not create customer account.";
+        const response=(error as {context?:Response}).context;
+        if(response&&typeof response.clone==="function"){
+          try{
+            const payload=await response.clone().json();
+            if(typeof payload?.error==="string")message=payload.error;
+            else if(typeof payload?.message==="string")message=payload.message;
+          }catch{/* Keep the SDK message when the response is not JSON. */}
+        }
+        throw new Error(message);
+      }
       if(data?.error)throw new Error(data.error);
       setCreateCustomerMessage("Account created. A verification email has been sent to "+newCustomer.email.trim()+".");
       setNewCustomer({name:"",email:"",password:""});
