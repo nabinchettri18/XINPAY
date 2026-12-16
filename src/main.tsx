@@ -47,10 +47,12 @@ function Root(){
   },[path]);
   const adminBase="/admin236794";
   const adminPath=path.startsWith(adminBase)?(path.slice(adminBase.length)||"/"):(path==="/admin"||path.startsWith("/admin/")?path.slice("/admin".length)||"/":null);
-  useEffect(()=>{if(path==="/auth/callback"){window.location.replace("/customer");return;}if(path==="/forgot-password"){window.location.replace("/login");return;}const known=path==="/"||path==="/login"||path==="/signup"||path==="/banklist"||path.startsWith("/customer")||path===adminBase||path.startsWith(adminBase+"/")||path==="/admin"||path.startsWith("/admin/");if(!known)window.location.replace("/");},[path]);
+  useEffect(()=>{if(path==="/forgot-password"){window.location.replace("/login");return;}const known=path==="/"||path==="/login"||path==="/signup"||path==="/banklist"||path==="/auth/callback"||path==="/auth/confirm"||path.startsWith("/customer")||path===adminBase||path.startsWith(adminBase+"/")||path==="/admin"||path.startsWith("/admin/");if(!known)window.location.replace("/");},[path]);
   const isLanding=path==="/";
+  const isAuthCallback=path==="/auth/callback"||path==="/auth/confirm";
   const isCustomer=path==="/login"||path==="/signup"||path==="/banklist"||path.startsWith("/customer");
   if(isLanding)return rootSessionChecked?<LandingPage/>:<div className="xp-auth-loading">Checking your session…</div>;
+  if(isAuthCallback)return <AuthCallback/>;
   if(isCustomer)return <CustomerApp/>;
   if(adminPath!==null){
     if(adminPath==="/proofs"||adminPath.startsWith("/proofs/"))return <AdminAuth><AdminModuleShell active="Payment Proof Review"><ProofReview/></AdminModuleShell></AdminAuth>;
@@ -62,6 +64,47 @@ function Root(){
   }
   return <div className="xp-auth-loading">Redirecting…</div>;
 }
+
+function AuthCallback(){
+  const [message,setMessage]=useState("Confirming your invitation…");
+  const [failed,setFailed]=useState(false);
+  useEffect(()=>{
+    let active=true;
+    const finish=async()=>{
+      try{
+        const url=new URL(window.location.href);
+        const queryError=url.searchParams.get("error_description")||url.searchParams.get("error");
+        const hashParams=new URLSearchParams(url.hash.replace(/^#/,""));
+        const hashError=hashParams.get("error_description")||hashParams.get("error");
+        if(queryError||hashError)throw new Error(queryError||hashError||"Invitation verification failed.");
+        const tokenHash=url.searchParams.get("token_hash");
+        const type=url.searchParams.get("type");
+        if(tokenHash){
+          if(type!=="invite"&&type!=="signup"&&type!=="email")throw new Error("This confirmation link has an unsupported type.");
+          const {error}=await supabase.auth.verifyOtp({token_hash:tokenHash,type:type as "invite"|"signup"|"email"});
+          if(error)throw error;
+        }
+        // Supabase JS also processes implicit access-token fragments and PKCE codes during client initialization.
+        const {data,error}=await supabase.auth.getSession();
+        if(error)throw error;
+        if(!data.session)throw new Error("The invitation link could not establish a session. Ask the administrator to send a new invitation.");
+        const {data:userData,error:userError}=await supabase.auth.getUser(data.session.access_token);
+        if(userError||!userData.user)throw userError||new Error("Could not verify the customer account.");
+        if(!userData.user.email_confirmed_at)throw new Error("The email address is still unconfirmed. Ask the administrator to resend the invitation.");
+        if(active){
+          window.history.replaceState({},"","/customer/dashboard");
+          window.location.replace("/customer/dashboard");
+        }
+      }catch(error){
+        if(active){setFailed(true);setMessage(error instanceof Error?error.message:"Invitation verification failed. Ask the administrator to resend the invitation.");}
+      }
+    };
+    void finish();
+    return()=>{active=false;};
+  },[]);
+  return <div className="xp-auth-wrap"><section className="xp-auth-card"><div className="xp-auth-kicker">EASEPAY ACCOUNT VERIFICATION</div><h1>{failed?"Invitation could not be verified":"Confirming your account"}</h1><p role="status">{message}</p>{failed&&<a className="xp-secondary" href="/login">Return to sign in</a>}</section></div>;
+}
+
 ReactDOM.createRoot(document.getElementById("root")!).render(<React.StrictMode><Root/></React.StrictMode>);
 
 type AdminState="checking"|"signed_out"|"denied"|"mfa_setup"|"mfa_challenge"|"allowed";
