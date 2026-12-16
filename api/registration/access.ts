@@ -4,7 +4,7 @@ const out=(r:VercelResponse,s:number,b:any)=>r.status(s).json(b);
 export default async function handler(req:VercelRequest,res:VercelResponse){
  if(req.method!=="GET")return out(res,405,{error:"Method not allowed"});
  try{
-  const token=String(req.headers.authorization||"").replace(/^Bearer\\s+/i,"");
+  const token=String(req.headers.authorization||"").replace(/^Bearer\s+/i,"");
   if(!token)return out(res,401,{error:"Sign in required"});
   const admin=supabaseAdmin();
   const {data:{user},error}=await admin.auth.getUser(token);
