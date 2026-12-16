@@ -91,9 +91,11 @@ function AuthCallback(){
         const {data:userData,error:userError}=await supabase.auth.getUser(data.session.access_token);
         if(userError||!userData.user)throw userError||new Error("Could not verify the customer account.");
         if(!userData.user.email_confirmed_at)throw new Error("The email address is still unconfirmed. Ask the administrator to resend the invitation.");
+        const {error:signOutError}=await supabase.auth.signOut({scope:"local"});
+        if(signOutError)throw signOutError;
         if(active){
-          window.history.replaceState({},"","/customer/dashboard");
-          window.location.replace("/customer/dashboard");
+          window.history.replaceState({},"","/login?confirmed=1");
+          window.location.replace("/login?confirmed=1");
         }
       }catch(error){
         if(active){setFailed(true);setMessage(error instanceof Error?error.message:"Invitation verification failed. Ask the administrator to resend the invitation.");}
