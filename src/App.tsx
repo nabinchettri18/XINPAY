@@ -40,6 +40,10 @@ export default function App(){
   const [createCustomerBusy,setCreateCustomerBusy]=useState(false);
   const [createCustomerMessage,setCreateCustomerMessage]=useState("");
   const [createCustomerError,setCreateCustomerError]=useState("");
+  const [resendEmail,setResendEmail]=useState("");
+  const [resendBusy,setResendBusy]=useState(false);
+  const [resendMessage,setResendMessage]=useState("");
+  const [resendError,setResendError]=useState("");
   const [proofs,setProofs]=useState<Proof[]>([]);
   const [topups,setTopups]=useState<Topup[]>([]);
   const [withdrawals,setWithdrawals]=useState<Withdrawal[]>([]);
@@ -92,6 +96,23 @@ export default function App(){
     }catch(err){setCreateCustomerError(err instanceof Error?err.message:"Customer account creation failed.");}
     finally{setCreateCustomerBusy(false);}
   };
+  const resendCustomerInvitation=async(e:React.FormEvent)=>{
+    e.preventDefault();setResendBusy(true);setResendMessage("");setResendError("");
+    try{
+      const {data,error}=await supabase.functions.invoke("admin-create-customer",{body:{action:"resend_invitation",email:resendEmail.trim()}});
+      if(error){
+        let message=error.message||"Could not resend the invitation.";
+        const response=(error as {context?:Response}).context;
+        if(response&&typeof response.clone==="function"){
+          try{const payload=await response.clone().json();if(typeof payload?.error==="string")message=payload.error;else if(typeof payload?.message==="string")message=payload.message;}catch{/* Keep SDK message. */}
+        }
+        throw new Error(message);
+      }
+      if(data?.error)throw new Error(data.error);
+      setResendMessage(data?.message||"A fresh invitation email has been sent.");
+    }catch(err){setResendError(err instanceof Error?err.message:"Invitation resend failed.");}
+    finally{setResendBusy(false);}
+  };
   const loadCustomers=useCallback(async()=>{
     setLoading(true);setError("");
     const {data,error}=await supabase.rpc("admin_list_referral_accounts",{p_search:query.trim()});
@@ -139,6 +160,15 @@ export default function App(){
       </div><div className="panel activity-panel"><div className="panel-heading"><div><h2>System snapshot</h2><p>Operational data</p></div></div><div className="status-row"><span className="status-dot green"/><div><strong>Admin security</strong><small>Allowlist + MFA gate</small></div><span className="status-label">Enabled</span></div><div className="status-row"><span className="status-dot green"/><div><strong>Database</strong><small>Live Supabase records</small></div><span className="status-label">Connected</span></div><div className="status-row"><span className="status-dot amber"/><div><strong>Payment confirmation</strong><small>Manual bank-credit checks</small></div><span className="status-label warning">Manual</span></div><div className="activity-footer"><RefreshCw size={15}/> Last refresh {lastUpdated||"—"}</div></div></section>
       <section className="panel transactions-panel"><div className="panel-heading"><div><h2>Recent activity</h2><p>Latest submitted/reviewed payment and withdrawal records</p></div><button className="secondary-button" onClick={loadOverview}>Refresh</button></div><ActivityTable rows={recent}/></section>
     </>:active==="Customers"?<>
+    <section className="panel create-customer-panel">
+      <div className="panel-heading"><div><h2>Resend customer invitation</h2><p>Send a fresh verification invitation to an existing, unconfirmed customer account. This does not create a duplicate account.</p></div></div>
+      <form className="create-customer-form" onSubmit={resendCustomerInvitation}>
+        <label>Existing customer email<input required type="email" autoComplete="email" placeholder="customer@gmail.com" value={resendEmail} onChange={e=>setResendEmail(e.target.value)}/></label>
+        <button className="secondary-button create-customer-submit" type="submit" disabled={resendBusy}>{resendBusy?"Sending invitation…":"Resend invitation"}</button>
+      </form>
+      {resendMessage&&<div className="create-customer-success">{resendMessage}</div>}
+      {resendError&&<div className="proof-error">{resendError}</div>}
+    </section>
     <section className="panel create-customer-panel">
       <div className="panel-heading"><div><h2>Add customer account</h2><p>Create login credentials and send an email verification invitation.</p></div></div>
       <form className="create-customer-form" onSubmit={createCustomer}>
