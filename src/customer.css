@@ -1306,3 +1306,46 @@
 .xp-gaming-usdt-quote span{font-size:12px;color:#64748b}
 .xp-gaming-usdt-error{margin:12px 0;padding:12px;border:1px solid #f1d2cf;border-radius:10px;background:#fff7f6;color:#a33b32;font-size:12px}
 .xp-gaming-payto .xp-gaming-wallet{overflow-wrap:anywhere}
+
+/* EASEPAY active Gaming Fund card — production styling */
+.xp-overview-plans .xp-active-gaming-card{
+  background:#ffffff!important;
+  color:#111827!important;
+  border:1.5px solid #013FA6!important;
+  box-shadow:0 12px 28px rgba(1,63,166,.08)!important;
+}
+.xp-overview-plans .xp-active-gaming-card .xp-plan-name,
+.xp-overview-plans .xp-active-gaming-card .xp-active-plan-type,
+.xp-overview-plans .xp-active-gaming-card .xp-gaming-benefits span{
+  color:#111827!important;
+}
+.xp-overview-plans .xp-active-gaming-card .xp-active-gaming-amount{
+  color:#c58b24!important;
+  background:linear-gradient(100deg,#b77b17 0%,#e5bd62 50%,#b77b17 100%)!important;
+  -webkit-background-clip:text!important;
+  background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;
+}
+.xp-overview-plans .xp-active-gaming-card .xp-active-gaming-icon{
+  color:#013FA6!important;
+  background:#eaf1ff!important;
+  border:1px solid #d6e4ff!important;
+}
+.xp-overview-plans .xp-active-gaming-card .xp-gaming-benefits span{
+  background:#f5f8ff!important;
+  border:1px solid #dce7fb!important;
+}
+.xp-overview-plans .xp-active-gaming-card .xp-gaming-benefits svg{
+  color:#013FA6!important;
+}
+.xp-overview-plans .xp-active-gaming-card .xp-plan-select{
+  color:#ffffff!important;
+  background:#013FA6!important;
+  border:1px solid #013FA6!important;
+  box-shadow:0 6px 16px rgba(1,63,166,.2)!important;
+}
+.xp-overview-plans .xp-active-gaming-card .xp-plan-select:hover{
+  color:#ffffff!important;
+  background:#002f80!important;
+  border-color:#002f80!important;
+}
