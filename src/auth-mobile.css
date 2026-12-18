@@ -113,3 +113,36 @@
   .xp-auth-card-brand { padding-bottom: 7px; margin-bottom: 1px; }
   .xp-auth-card-brand .easepay-logo { width: min(220px, 74%); }
 }
+
+
+/* Compact customer login card */
+@media (max-width: 760px) {
+  .xp-auth-wrap {
+    padding-top: max(14px, env(safe-area-inset-top)) !important;
+    padding-bottom: max(14px, env(safe-area-inset-bottom)) !important;
+  }
+  .xp-auth-card {
+    padding: 17px 18px 15px !important;
+    gap: 10px !important;
+    border-radius: 18px !important;
+  }
+  .xp-auth-card-brand {
+    padding: 0 0 5px !important;
+    margin: 0 0 0 !important;
+  }
+  .xp-auth-card-brand .easepay-logo {
+    width: min(194px, 68%) !important;
+  }
+  .xp-auth-card-top { margin: 0 0 1px !important; }
+  .xp-auth-card h1 { margin-top: 0 !important; }
+  .xp-auth-card > p { margin-bottom: 1px !important; }
+  .xp-auth-card form { gap: 11px !important; margin-top: 0 !important; }
+  .xp-auth-card input { height: 46px !important; }
+  .xp-auth-card .xp-auth-submit { min-height: 48px !important; }
+  .xp-auth-switch { min-height: 46px !important; padding: 9px 10px !important; }
+  .xp-auth-card .xp-auth-foot { margin-top: 0 !important; }
+}
+@media (max-width: 380px) {
+  .xp-auth-card { padding: 15px 15px 13px !important; }
+  .xp-auth-card-brand .easepay-logo { width: min(178px, 66%) !important; }
+}
