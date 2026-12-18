@@ -169,3 +169,25 @@
     max-height: 62px !important;
   }
 }
+
+
+/* Final mobile auth width: match the wider original card */
+@media (max-width: 760px) {
+  .xp-auth-wrap {
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+  .xp-auth-wrap > .xp-auth-layout {
+    width: 100% !important;
+    max-width: 680px !important;
+    min-width: 0 !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  .xp-auth-wrap > .xp-auth-layout > .xp-auth-card {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+}
