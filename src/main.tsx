@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App";
 import CustomerApp from "./CustomerApp";
-import LandingPage from "./LandingPage";
 import ProofReview from "./ProofReview";
 import AdminWithdrawals from "./AdminWithdrawals";
 import AdminWalletTopups from "./AdminWalletTopups";
@@ -33,13 +32,16 @@ function Root(){
       let active=true;
       supabase.auth.getSession().then(({data:{session}})=>{
         if(!active)return;
-        if(session){window.history.replaceState({},"","/customer/dashboard");setPath("/customer/dashboard");}
-        else setRootSessionChecked(true);
+        const destination=session?"/customer/dashboard":"/login"+window.location.search;
+        window.history.replaceState({},"",destination);
+        setPath(session?"/customer/dashboard":"/login");
+        setRootSessionChecked(true);
       });
       const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,session)=>{
-        if(active&&session&&window.location.pathname==="/"){
-          window.history.replaceState({},"","/customer/dashboard");setPath("/customer/dashboard");
-        }
+        if(!active||window.location.pathname!=="/")return;
+        const destination=session?"/customer/dashboard":"/login"+window.location.search;
+        window.history.replaceState({},"",destination);
+        setPath(session?"/customer/dashboard":"/login");
       });
       return()=>{active=false;subscription.unsubscribe();};
     }
@@ -47,11 +49,9 @@ function Root(){
   },[path]);
   const adminBase="/admin236794";
   const adminPath=path.startsWith(adminBase)?(path.slice(adminBase.length)||"/"):(path==="/admin"||path.startsWith("/admin/")?path.slice("/admin".length)||"/":null);
-  useEffect(()=>{if(path==="/forgot-password"){window.location.replace("/login");return;}const known=path==="/"||path==="/login"||path==="/signup"||path==="/banklist"||path==="/auth/callback"||path==="/auth/confirm"||path.startsWith("/customer")||path===adminBase||path.startsWith(adminBase+"/")||path==="/admin"||path.startsWith("/admin/");if(!known)window.location.replace("/");},[path]);
-  const isLanding=path==="/";
+  useEffect(()=>{if(path==="/forgot-password"){window.location.replace("/login");return;}const known=path==="/login"||path==="/signup"||path==="/banklist"||path==="/auth/callback"||path==="/auth/confirm"||path.startsWith("/customer")||path===adminBase||path.startsWith(adminBase+"/")||path==="/admin"||path.startsWith("/admin/");if(!known)window.location.replace("/login");},[path]);
   const isAuthCallback=path==="/auth/callback"||path==="/auth/confirm";
   const isCustomer=path==="/login"||path==="/signup"||path==="/banklist"||path.startsWith("/customer");
-  if(isLanding)return rootSessionChecked?<LandingPage/>:<div className="xp-auth-loading">Checking your session…</div>;
   if(isAuthCallback)return <AuthCallback/>;
   if(isCustomer)return <CustomerApp/>;
   if(adminPath!==null){
