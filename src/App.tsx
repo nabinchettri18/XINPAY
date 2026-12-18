@@ -58,7 +58,7 @@ export default function App(){
       supabase.rpc("admin_list_referral_accounts",{p_search:""}),
       supabase.from("subscription_payment_requests").select("id,customer_email,plan_name,amount_minor,status,utr,submitted_at,created_at").order("created_at",{ascending:false}).limit(100),
       supabase.rpc("admin_list_wallet_topups",{p_status:"all"}),
-      supabase.from("registration_fee_requests").select("id,user_id,email,full_name,amount_minor,status,created_at").order("created_at",{ascending:false}).limit(250),
+      supabase.rpc("admin_list_registration_fee_requests",{p_status:"all"}),
       supabase.rpc("admin_list_withdrawal_requests",{p_status:"all"}),
       supabase.from("audit_logs").select("id,actor_id,action,target,created_at,request_id").order("created_at",{ascending:false}).limit(25)
     ]);
