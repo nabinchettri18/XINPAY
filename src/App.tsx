@@ -22,6 +22,7 @@ const navItems: { label: NavKey; icon: typeof LayoutDashboard }[] = [
 type Customer={customer_id:string;customer_code:string;email:string|null;full_name:string;referral_code:string|null;link_created_at:string|null;link_revoked_at:string|null;referral_count:number;qualified_count:number;rewarded_minor:number};
 type Proof={id:string;customer_email:string|null;plan_name:string;amount_minor:number;status:string;utr:string|null;submitted_at:string|null;created_at:string};
 type Topup={id:string;customer_email:string|null;amount_minor:number;status:string;utr:string|null;submitted_at:string|null;created_at:string};
+type RegistrationFee={id:string;user_id:string;email:string|null;full_name:string|null;amount_minor:number;status:string;created_at:string};
 type Withdrawal={id:string;customer_email:string|null;amount_minor:number;status:string;requested_at:string};
 type Audit={id:string;actor_id:string|null;action:string;target:string|null;created_at:string;request_id:string|null};
 type SupportTicket={id:string;customer_id:string;customer_email:string;category:string;subject:string;message:string;reference_id:string|null;status:string;created_at:string;updated_at:string;admin_reply:string|null;replied_at:string|null};
@@ -45,7 +46,7 @@ export default function App(){
   const [resendMessage,setResendMessage]=useState("");
   const [resendError,setResendError]=useState("");
   const [proofs,setProofs]=useState<Proof[]>([]);
-  const [topups,setTopups]=useState<Topup[]>([]);
+  const [topups,setTopups]=useState<Topup[]>([]);const [registrationFees,setRegistrationFees]=useState<RegistrationFee[]>([]);
   const [withdrawals,setWithdrawals]=useState<Withdrawal[]>([]);
   const [audit,setAudit]=useState<Audit[]>([]);
   const [lastUpdated,setLastUpdated]=useState("");
@@ -53,10 +54,11 @@ export default function App(){
 
   const loadOverview=useCallback(async()=>{
     setLoading(true);setError("");
-    const [customerRes,proofRes,topupRes,withdrawRes,auditRes]=await Promise.all([
+    const [customerRes,proofRes,topupRes,registrationRes,withdrawRes,auditRes]=await Promise.all([
       supabase.rpc("admin_list_referral_accounts",{p_search:""}),
       supabase.from("subscription_payment_requests").select("id,customer_email,plan_name,amount_minor,status,utr,submitted_at,created_at").order("created_at",{ascending:false}).limit(100),
       supabase.rpc("admin_list_wallet_topups",{p_status:"all"}),
+      supabase.rpc("admin_list_registration_fee_requests",{p_status:"all"}),
       supabase.rpc("admin_list_withdrawal_requests",{p_status:"all"}),
       supabase.from("audit_logs").select("id,actor_id,action,target,created_at,request_id").order("created_at",{ascending:false}).limit(25)
     ]);
@@ -66,6 +68,8 @@ export default function App(){
     else setProofs((proofRes.data||[]) as Proof[]);
     if(topupRes.error)setError(prev=>prev||topupRes.error.message);
     else setTopups((topupRes.data||[]) as Topup[]);
+    if(registrationRes.error)setError(prev=>prev||registrationRes.error.message);
+    else setRegistrationFees((registrationRes.data||[]) as RegistrationFee[]);
     if(withdrawRes.error)setError(prev=>prev||withdrawRes.error.message);
     else setWithdrawals((withdrawRes.data||[]) as Withdrawal[]);
     if(auditRes.error)setError(prev=>prev||auditRes.error.message);
@@ -128,7 +132,12 @@ export default function App(){
   const pendingProofs=proofs.filter(p=>p.status==="submitted");
   const pendingTopups=topups.filter(t=>t.status==="submitted");
   const pendingWithdrawals=withdrawals.filter(w=>w.status==="requested");
-  const totalReceived=proofs.filter(p=>p.status==="approved").reduce((s,p)=>s+Number(p.amount_minor||0),0)+topups.filter(t=>t.status==="approved").reduce((s,t)=>s+Number(t.amount_minor||0),0);
+  const approvedGaming=topups.filter(t=>t.status==="approved").reduce((s,t)=>s+Number(t.amount_minor||0),0);
+  const approvedSubscriptions=proofs.filter(p=>p.status==="approved").reduce((s,p)=>s+Number(p.amount_minor||0),0);
+  const approvedRegistration=registrationFees.filter(r=>r.status==="approved").reduce((s,r)=>s+Number(r.amount_minor||0),0);
+  const totalReceived=approvedGaming+approvedSubscriptions+approvedRegistration;
+  const approvedRegistrationCount=registrationFees.filter(r=>r.status==="approved").length;
+  const pendingRegistration=registrationFees.filter(r=>r.status==="submitted"||r.status==="pending").length;
   const recent=useMemo(()=>[
     ...proofs.map(p=>({id:p.id,label:"Subscription payment proof",customer:p.customer_email||"Customer",amount:Number(p.amount_minor||0),status:p.status,time:p.submitted_at||p.created_at,type:"proof"})),
     ...topups.map(t=>({id:t.id,label:"Wallet top-up",customer:t.customer_email||"Customer",amount:Number(t.amount_minor||0),status:t.status,time:t.submitted_at||t.created_at,type:"topup"})),
@@ -149,14 +158,20 @@ export default function App(){
     {showNotice&&<div className="demo-banner"><ShieldCheck size={18}/><div><strong>Live admin data</strong><span>Amounts and records below are fetched from the production database. Payment proofs are not treated as payment confirmation.</span></div><button onClick={()=>setShowNotice(false)} aria-label="Dismiss"><X size={17}/></button></div>}
     {error&&<div className="proof-error">{error}</div>}
     {active==="Overview"?<>
-      <section className="metrics">
-        <Metric title="Approved payment records" value={money(totalReceived)} change={proofs.filter(p=>p.status==="approved").length+" proofs"} icon={Wallet} note="Approved payment records"/>
-        <Metric title="Customers loaded" value={customers.length.toLocaleString("en-IN")} change="Accounts" icon={Users} note="Loaded from admin customer RPC"/>
-        <Metric title="Pending reviews" value={(pendingProofs.length+pendingTopups.length).toString()} change={pendingProofs.length+" proofs · "+pendingTopups.length+" top-ups"} icon={FileCheck} note="Requires admin action"/>
-        <Metric title="Withdrawal queue" value={pendingWithdrawals.length.toString()} change="Requested" icon={ArrowUpRight} note="Awaiting review"/>
+      <section className="overview-customer-total"><div className="overview-customer-icon"><Users size={28}/></div><div><span>Total Customers</span><strong>{customers.length.toLocaleString("en-IN")}</strong></div><small>Loaded from customer directory</small></section>
+      <section className="metrics overview-financial-metrics">
+        <Metric title="Approved Gaming Funds" value={money(approvedGaming)} change={topups.filter(t=>t.status==="approved").length+" approved"} icon={Wallet} note="Customer wallet top-ups"/>
+        <Metric title="Approved Subscription Fund" value={money(approvedSubscriptions)} change={proofs.filter(p=>p.status==="approved").length+" approved"} icon={CreditCard} note="Subscription payments"/>
+        <Metric title="Registration Fees" value={money(approvedRegistration)} change={approvedRegistrationCount+" approved"} icon={Users} note="Approved registration fees"/>
+        <Metric title="Total Approved Payments" value={money(totalReceived)} change={(topups.filter(t=>t.status==="approved").length+proofs.filter(p=>p.status==="approved").length+approvedRegistrationCount)+" records"} icon={ShieldCheck} note="Gaming + subscription + registration"/>
+      </section>
+      <section className="metrics overview-status-metrics">
+        <Metric title="Pending Reviews" value={(pendingProofs.length+pendingTopups.length+pendingRegistration).toString()} change={pendingProofs.length+" proofs · "+pendingTopups.length+" top-ups"} icon={FileCheck} note={pendingRegistration+" registration requests"}/>
+        <Metric title="Withdrawal Queue" value={pendingWithdrawals.length.toString()} change="Requested" icon={ArrowUpRight} note="Awaiting review"/>
+        <Metric title="Customers Loaded" value={customers.length.toLocaleString("en-IN")} change="Accounts" icon={Users} note="From customer directory RPC"/>
       </section>
       <section className="content-grid"><div className="panel activity-panel"><div className="panel-heading"><div><h2>Review queue</h2><p>Items needing administrator attention</p></div></div>
-        <QueueRow title="Subscription payment proofs" count={pendingProofs.length} route="/admin236794/proofs" icon={FileCheck}/><QueueRow title="Wallet top-ups" count={pendingTopups.length} route="/admin236794/topups" icon={Wallet}/><QueueRow title="Withdrawal requests" count={pendingWithdrawals.length} route="/admin236794/withdrawals" icon={ArrowUpRight}/><div className="activity-footer"><ShieldCheck size={16}/> Approvals require independent bank-credit verification</div>
+        <QueueRow title="Subscription payment proofs" count={pendingProofs.length} route="/admin236794/proofs" icon={FileCheck}/><QueueRow title="Wallet top-ups" count={pendingTopups.length} route="/admin236794/topups" icon={Wallet}/><QueueRow title="Registration fee requests" count={pendingRegistration} route="/admin236794/registration" icon={Users}/><QueueRow title="Withdrawal requests" count={pendingWithdrawals.length} route="/admin236794/withdrawals" icon={ArrowUpRight}/><div className="activity-footer"><ShieldCheck size={16}/> Approvals require independent bank-credit verification</div>
       </div><div className="panel activity-panel"><div className="panel-heading"><div><h2>System snapshot</h2><p>Operational data</p></div></div><div className="status-row"><span className="status-dot green"/><div><strong>Admin security</strong><small>Allowlist + MFA gate</small></div><span className="status-label">Enabled</span></div><div className="status-row"><span className="status-dot green"/><div><strong>Database</strong><small>Live Supabase records</small></div><span className="status-label">Connected</span></div><div className="status-row"><span className="status-dot amber"/><div><strong>Payment confirmation</strong><small>Manual bank-credit checks</small></div><span className="status-label warning">Manual</span></div><div className="activity-footer"><RefreshCw size={15}/> Last refresh {lastUpdated||"—"}</div></div></section>
       <section className="panel transactions-panel"><div className="panel-heading"><div><h2>Recent activity</h2><p>Latest submitted/reviewed payment and withdrawal records</p></div><button className="secondary-button" onClick={loadOverview}>Refresh</button></div><ActivityTable rows={recent}/></section>
     </>:active==="Customers"?<>
