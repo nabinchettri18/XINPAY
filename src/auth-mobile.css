@@ -83,3 +83,33 @@
   .xp-auth-card-top { gap: 7px !important; }
   .xp-auth-secure-chip { font-size: 9px !important; }
 }
+
+
+/* EASEPAY auth card brand lockup */
+.xp-auth-layout {
+  width: min(100%, 500px) !important;
+  max-width: 500px !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  justify-items: stretch !important;
+  margin-inline: auto !important;
+}
+.xp-auth-card-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0 0 8px;
+  margin: 0 0 2px;
+  border-bottom: 1px solid rgba(115, 154, 198, .14);
+}
+.xp-auth-card-brand .easepay-logo {
+  width: min(245px, 76%);
+  height: auto;
+  display: block;
+}
+.xp-auth-card-top { margin-top: 3px !important; }
+@media (max-width: 760px) {
+  .xp-auth-layout { width: 100% !important; max-width: 460px !important; }
+  .xp-auth-card-brand { padding-bottom: 7px; margin-bottom: 1px; }
+  .xp-auth-card-brand .easepay-logo { width: min(220px, 74%); }
+}
