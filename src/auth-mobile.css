@@ -146,3 +146,26 @@
   .xp-auth-card { padding: 15px 15px 13px !important; }
   .xp-auth-card-brand .easepay-logo { width: min(178px, 66%) !important; }
 }
+
+
+/* Keep the authentication panel vertically centered on mobile */
+@media (max-width: 760px) {
+  .xp-auth-wrap {
+    min-height: 100svh !important;
+    min-height: 100dvh !important;
+    display: grid !important;
+    place-items: center !important;
+    align-content: center !important;
+    padding-top: max(12px, env(safe-area-inset-top)) !important;
+    padding-bottom: max(12px, env(safe-area-inset-bottom)) !important;
+  }
+  .xp-auth-layout {
+    width: 100% !important;
+    max-width: 460px !important;
+    margin: auto !important;
+  }
+  .xp-auth-card-brand .easepay-logo {
+    width: min(232px, 78%) !important;
+    max-height: 62px !important;
+  }
+}
