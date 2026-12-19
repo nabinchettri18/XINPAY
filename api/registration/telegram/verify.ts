@@ -4,7 +4,7 @@ import {json,method,originAllowed,limited,requestIp,hash,serviceSecret,secureEqu
 export default async function handler(req:VercelRequest,res:VercelResponse){
  if(!method(req,res,"POST"))return;
  if(!originAllowed(req))return json(res,403,{error:"Origin not allowed"});
- const requestId=String(req.body?.requestId||""),token=String(req.body?.token||""),id=String(req.body?.verificationId||""),otp=String(req.body?.otp||"").replace(/\\D/g,"");
+ const requestId=String(req.body?.requestId||""),token=String(req.body?.token||""),id=String(req.body?.verificationId||""),otp=String(req.body?.otp||"").replace(/\D/g,"");
  if(!requestId||!token||!/^[0-9a-f-]{36}$/i.test(id)||!/^[0-9]{6}$/.test(otp))return json(res,400,{error:"Enter the six-digit OTP."});
  try{
   if(!(await limited("registration-otp:"+requestId+":"+requestIp(req),10,600)))return json(res,429,{error:"Too many attempts. Try again later."});
