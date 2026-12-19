@@ -2202,3 +2202,22 @@
   .xp-shell .xp-payment-summary{padding:16px!important;margin-bottom:14px!important}
   .xp-shell .xp-proof-submit{padding:17px!important;margin-top:14px!important}
 }
+
+
+/* Remove the remaining nested white checkout wrapper. The page background
+   should show through all gaps; only the summary, payment and proof cards
+   retain their own independent surfaces. */
+.xp-shell .xp-collect-view{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+  padding:0!important;
+  margin:0 auto!important;
+}
+.xp-shell .xp-collect-view .xp-collect-methods{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+}
