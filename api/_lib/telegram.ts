@@ -4,7 +4,7 @@ import { supabaseAdmin } from "./supabase.js";
 
 export function json(res:VercelResponse,status:number,data:unknown){res.status(status).setHeader("Cache-Control","no-store").json(data);}
 export function method(req:VercelRequest,res:VercelResponse,allowed:string){if(req.method!==allowed){res.setHeader("Allow",allowed);json(res,405,{error:"Method not allowed"});return false;}return true;}
-export function originAllowed(req:VercelRequest){const origin=req.headers.origin;if(!origin)return true;const configured=(process.env.APP_ORIGINS||process.env.APP_ORIGIN||"").split(",").map(x=>x.trim()).filter(Boolean);const vercelHost=process.env.VERCEL_URL?"https://"+process.env.VERCEL_URL:"";return configured.includes(origin)||origin===vercelHost||/^https:\/\/[a-z0-9-]+\.vercel\.app$/.test(origin);}
+export function originAllowed(req:VercelRequest){const origin=req.headers.origin;if(!origin)return true;const configured=(process.env.APP_ORIGINS||process.env.APP_ORIGIN||"").split(",").map(x=>x.trim()).filter(Boolean);const vercelHost=process.env.VERCEL_URL?"https://"+process.env.VERCEL_URL:"";return configured.includes(origin)||origin===vercelHost||origin==="https://easepay.shop"||origin==="https://www.easepay.shop"||/^https:\/\/[a-z0-9-]+\.vercel\.app$/.test(origin);}
 export function hash(value:string){return createHash("sha256").update(value).digest("hex");}
 export function secureEqual(a:string,b:string){const aa=Buffer.from(a),bb=Buffer.from(b);return aa.length===bb.length&&timingSafeEqual(aa,bb);}
 export function tokenHex(bytes=32){return randomBytes(bytes).toString("hex");}
