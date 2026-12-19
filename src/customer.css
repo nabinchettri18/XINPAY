@@ -2558,3 +2558,29 @@
 .xp-auth-wrap .xp-unified-upi-checkout .xp-payment-disclaimer{
   color:#718096!important;
 }
+
+
+/* Keep registration payment cards fully inside an expanded dark auth panel */
+@media(max-width:600px){
+  .xp-auth-wrap .xp-auth-layout{
+    width:100%!important;max-width:100%!important;min-width:0!important;
+  }
+  .xp-auth-wrap .xp-auth-card{
+    width:calc(100% + 24px)!important;max-width:none!important;
+    min-width:0!important;box-sizing:border-box!important;
+    margin-left:-12px!important;margin-right:-12px!important;
+    overflow:visible!important;
+  }
+  .xp-auth-wrap .xp-auth-card>.xp-payment-summary,
+  .xp-auth-wrap .xp-auth-card>.xp-unified-upi-checkout,
+  .xp-auth-wrap .xp-auth-card>.xp-reg-proof-section{
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    box-sizing:border-box!important;margin-left:0!important;margin-right:0!important;
+  }
+  .xp-auth-wrap .xp-auth-card>.xp-unified-upi-checkout>*{
+    max-width:100%!important;box-sizing:border-box!important;
+  }
+  .xp-auth-wrap .xp-auth-card>.xp-unified-upi-checkout .xp-unified-upi-row{
+    width:100%!important;min-width:0!important;
+  }
+}
