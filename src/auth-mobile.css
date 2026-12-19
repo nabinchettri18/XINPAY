@@ -1,193 +1,85 @@
-/* Mobile customer sign-in refinement */
-@media (max-width: 760px) {
-  .xp-auth-wrap {
-    align-items: flex-start !important;
-    justify-content: center !important;
-    padding: max(22px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom)) !important;
-  }
-  .xp-auth-layout {
-    width: 100% !important;
-    max-width: 620px !important;
-    gap: 20px !important;
-    grid-template-columns: minmax(0, 1fr) !important;
-  }
-  .xp-auth-aside {
-    padding: 0 2px !important;
-  }
-  .xp-auth-aside .xp-auth-home {
-    min-height: 42px !important;
-    margin: 0 !important;
-  }
-  .xp-auth-aside .easepay-logo {
-    width: 174px !important;
-    max-width: 72vw !important;
-  }
-  .xp-auth-card {
-    max-width: none !important;
-    padding: 25px 22px 22px !important;
-    border-radius: 20px !important;
-    gap: 15px !important;
-  }
-  .xp-auth-card-top { margin-bottom: 5px !important; }
-  .xp-auth-card h1 {
-    font-size: clamp(27px, 7vw, 32px) !important;
-    line-height: 1.12 !important;
-    margin: 3px 0 0 !important;
-  }
-  .xp-auth-card > p {
-    margin: 0 0 5px !important;
-    font-size: 13px !important;
-    line-height: 1.55 !important;
-  }
-  .xp-auth-card form {
-    display: grid !important;
-    gap: 15px !important;
-    margin: 2px 0 0 !important;
-  }
-  .xp-auth-card .xp-auth-field {
-    display: grid !important;
-    gap: 8px !important;
-    margin: 0 !important;
-  }
-  .xp-auth-card .xp-auth-field > span {
-    display: block !important;
-    line-height: 1.3 !important;
-  }
-  .xp-auth-card input {
-    width: 100% !important;
-    min-width: 0 !important;
-    height: 50px !important;
-    box-sizing: border-box !important;
-  }
-  .xp-auth-card .xp-auth-submit {
-    width: 100% !important;
-    min-height: 52px !important;
-    margin-top: 1px !important;
-  }
-  .xp-auth-switch {
-    min-height: 52px !important;
-    padding: 12px 10px !important;
-  }
-  .xp-auth-card .xp-auth-foot {
-    justify-content: center !important;
-    gap: 7px 9px !important;
-    margin-top: 2px !important;
-  }
-  .xp-auth-card .xp-auth-foot a {
-    display: none !important;
-  }
-}
-@media (max-width: 380px) {
-  .xp-auth-wrap { padding-left: 12px !important; padding-right: 12px !important; }
-  .xp-auth-card { padding: 22px 17px 19px !important; }
-  .xp-auth-card-top { gap: 7px !important; }
-  .xp-auth-secure-chip { font-size: 9px !important; }
-}
-
-
-/* EASEPAY auth card brand lockup */
-.xp-auth-layout {
-  width: min(100%, 620px) !important;
-  max-width: 620px !important;
-  grid-template-columns: minmax(0, 1fr) !important;
-  justify-items: stretch !important;
-  margin-inline: auto !important;
-}
-.xp-auth-card-brand {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  padding: 0 0 8px;
-  margin: 0 0 2px;
-  border-bottom: 1px solid rgba(115, 154, 198, .14);
-}
-.xp-auth-card-brand .easepay-logo {
-  width: min(245px, 76%);
-  height: auto;
-  display: block;
-}
-.xp-auth-card-top { margin-top: 3px !important; }
-@media (max-width: 760px) {
-  .xp-auth-layout { width: 100% !important; max-width: 620px !important; }
-  .xp-auth-card-brand { padding-bottom: 7px; margin-bottom: 1px; }
-  .xp-auth-card-brand .easepay-logo { width: min(220px, 74%); }
-}
-
-
-/* Compact customer login card */
-@media (max-width: 760px) {
-  .xp-auth-wrap {
-    padding-top: max(14px, env(safe-area-inset-top)) !important;
-    padding-bottom: max(14px, env(safe-area-inset-bottom)) !important;
-  }
-  .xp-auth-card {
-    padding: 17px 18px 15px !important;
-    gap: 10px !important;
-    border-radius: 18px !important;
-  }
-  .xp-auth-card-brand {
-    padding: 0 0 5px !important;
-    margin: 0 0 0 !important;
-  }
-  .xp-auth-card-brand .easepay-logo {
-    width: min(194px, 68%) !important;
-  }
-  .xp-auth-card-top { margin: 0 0 1px !important; }
-  .xp-auth-card h1 { margin-top: 0 !important; }
-  .xp-auth-card > p { margin-bottom: 1px !important; }
-  .xp-auth-card form { gap: 11px !important; margin-top: 0 !important; }
-  .xp-auth-card input { height: 46px !important; }
-  .xp-auth-card .xp-auth-submit { min-height: 48px !important; }
-  .xp-auth-switch { min-height: 46px !important; padding: 9px 10px !important; }
-  .xp-auth-card .xp-auth-foot { margin-top: 0 !important; }
-}
-@media (max-width: 380px) {
-  .xp-auth-card { padding: 15px 15px 13px !important; }
-  .xp-auth-card-brand .easepay-logo { width: min(178px, 66%) !important; }
-}
-
-
-/* Keep the authentication panel vertically centered on mobile */
+/* Customer authentication responsive layout.
+   The parent/card dimensions are defined once in customer.css. */
 @media (max-width: 760px) {
   .xp-auth-wrap {
     min-height: 100svh !important;
-    min-height: 100dvh !important;
-    display: grid !important;
-    place-items: center !important;
-    align-content: center !important;
-    padding-top: max(12px, env(safe-area-inset-top)) !important;
-    padding-bottom: max(12px, env(safe-area-inset-bottom)) !important;
-  }
-  .xp-auth-layout {
-    width: 100% !important;
-    max-width: 620px !important;
-    margin: auto !important;
-  }
-  .xp-auth-card-brand .easepay-logo {
-    width: min(232px, 78%) !important;
-    max-height: 62px !important;
-  }
-}
-
-
-/* Final mobile auth width: match the wider original card */
-@media (max-width: 760px) {
-  .xp-auth-wrap {
-    padding-left: 14px !important;
-    padding-right: 14px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 16px !important;
   }
   .xp-auth-wrap > .xp-auth-layout {
+    display: block !important;
     width: 100% !important;
     max-width: 680px !important;
     min-width: 0 !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
+    margin: 0 auto !important;
   }
   .xp-auth-wrap > .xp-auth-layout > .xp-auth-card {
     width: 100% !important;
     max-width: none !important;
     min-width: 0 !important;
     box-sizing: border-box !important;
+    padding: 22px 20px 18px !important;
+    border-radius: 20px !important;
   }
+  .xp-auth-card-brand {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+  }
+  .xp-auth-card-brand .easepay-logo {
+    width: min(232px, 78%) !important;
+    max-width: 100% !important;
+    max-height: 64px !important;
+    height: auto !important;
+    object-fit: contain !important;
+  }
+  .xp-auth-card-top { margin-bottom: 5px !important; }
+  .xp-auth-card h1 {
+    font-size: clamp(27px, 7vw, 32px) !important;
+    line-height: 1.12 !important;
+  }
+  .xp-auth-card > p {
+    font-size: 14px !important;
+    line-height: 1.55 !important;
+  }
+  .xp-auth-card form {
+    display: grid !important;
+    gap: 15px !important;
+  }
+  .xp-auth-card .xp-auth-field {
+    display: grid !important;
+    gap: 8px !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+  }
+  .xp-auth-card input {
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 52px !important;
+    box-sizing: border-box !important;
+  }
+  .xp-auth-card .xp-auth-submit {
+    width: 100% !important;
+    min-height: 54px !important;
+  }
+  .xp-auth-switch {
+    min-height: 54px !important;
+    padding: 12px 10px !important;
+  }
+  .xp-auth-card .xp-auth-foot {
+    justify-content: center !important;
+    gap: 7px 9px !important;
+    text-align: center !important;
+  }
+  .xp-auth-card .xp-auth-foot a { display: none !important; }
+}
+@media (max-width: 380px) {
+  .xp-auth-wrap { padding: 12px !important; }
+  .xp-auth-wrap > .xp-auth-layout > .xp-auth-card {
+    padding: 19px 16px 16px !important;
+  }
+  .xp-auth-secure-chip { font-size: 9px !important; }
 }
