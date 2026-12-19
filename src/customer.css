@@ -1353,17 +1353,17 @@
 
 /* Unified customer authentication card sizing: sign-in and registration */
 .xp-auth-wrap > .xp-auth-layout {
-  width: min(100%, 460px) !important;
-  max-width: 520px !important;
+  width: min(100%, 680px) !important;
+  max-width: 680px !important;
   min-width: 0 !important;
   margin-inline: auto !important;
   display: grid !important;
   grid-template-columns: minmax(0, 1fr) !important;
   justify-items: stretch !important;
 }
-.xp-auth-layout > .xp-auth-card {
+ .xp-auth-layout > .xp-auth-card {
   width: 100% !important;
-  max-width: 520px !important;
+  max-width: none !important;
   min-width: 0 !important;
   box-sizing: border-box !important;
 }
@@ -1386,13 +1386,13 @@
     padding-left: 16px !important;
     padding-right: 16px !important;
   }
-  .xp-auth-wrap > .xp-auth-layout {
+   .xp-auth-wrap > .xp-auth-layout {
     width: 100% !important;
-    max-width: 520px !important;
+    max-width: 680px !important;
   }
-  .xp-auth-layout > .xp-auth-card {
+   .xp-auth-layout > .xp-auth-card {
     width: 100% !important;
-    max-width: 520px !important;
+    max-width: none !important;
     padding: 17px 18px 15px !important;
   }
   .xp-auth-card-brand .easepay-logo {
