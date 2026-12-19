@@ -14,7 +14,7 @@ export default async function handler(req:VercelRequest,res:VercelResponse){
     if(verificationMethod==="email"&&(!suppliedEmail||!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(suppliedEmail)))return json(res,400,{error:"Enter a valid email address."});
     const email=verificationMethod==="telegram"?"telegram-"+phone.replace(/\\D/g,"")+"@accounts.easepay.invalid":suppliedEmail;
     if(!["email","telegram"].includes(verificationMethod))return json(res,400,{error:"Choose email or Telegram verification."});
-    if(verificationMethod==="telegram"&&!phone)return json(res,400,{error:"Enter a valid phone number with country code."});\n    if(verificationMethod==="email"&&(!suppliedEmail||!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(suppliedEmail)))return json(res,400,{error:"Enter a valid email address."});\n    const email=verificationMethod==="telegram"?"telegram-"+phone.replace(/\\D/g,"")+"@accounts.easepay.invalid":suppliedEmail;
+    if(verificationMethod==="telegram"&&!phone)return json(res,400,{error:"Enter a valid phone number with country code."});
     if(verificationMethod==="telegram"&&(!process.env.TELEGRAM_BOT_TOKEN||!process.env.TELEGRAM_BOT_USERNAME||!process.env.TELEGRAM_WEBHOOK_SECRET||!serviceSecret()))return json(res,503,{error:"Telegram verification is not configured."});
     const ip=requestIp(req);if(!(await limited("registration:"+ip,5,3600)))return json(res,429,{error:"Too many registration attempts. Try again later."});
     const admin=supabaseAdmin(),token=tokenHex(),ref=String(referralCode||"").trim().toUpperCase();
