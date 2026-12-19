@@ -1457,9 +1457,8 @@
 
 /* Branded UPI app marks in the checkout picker */
 .xp-upi-app-icon{position:relative;overflow:hidden;flex:0 0 42px}
-.xp-upi-app-icon img{position:absolute;inset:0;width:100%;height:100%;padding:8px;object-fit:contain;z-index:1}
-.xp-upi-app-icon b{display:none;position:absolute;inset:0;place-items:center;font-size:18px;font-weight:800;line-height:1}
-.xp-upi-app-icon.is-fallback b{display:grid}
+.xp-upi-app-icon img{position:absolute;inset:0;width:100%;height:100%;padding:7px;object-fit:contain;z-index:1}
+
 .xp-gpay{background:#fff;border:1px solid #e7edf5;color:#4285f4}
 .xp-phonepe{background:#5f259f;color:#fff}
 .xp-paytm{background:#00a5e8;color:#fff}
