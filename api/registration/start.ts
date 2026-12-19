@@ -10,7 +10,7 @@ export default async function handler(req:VercelRequest,res:VercelResponse){
     const {fullName,email,password,referralCode}=req.body||{};
     const verificationMethod=String(req.body?.verificationMethod||"email");
     const phone=verificationMethod==="telegram"?normalizePhone(String(req.body?.phone||"")):"";
-    if(typeof fullName!=="string"||fullName.trim().length<2||fullName.trim().length>80||typeof email!=="string"||!/^\\S+@\\S+\\.\\S+$/.test(email)||typeof password!=="string"||password.length<6)return json(res,400,{error:"Enter a valid name, email and password (minimum 6 characters)."});
+    if(typeof fullName!=="string"||fullName.trim().length<2||fullName.trim().length>80||typeof email!=="string"||!/^\S+@\S+\.\S+$/.test(email)||typeof password!=="string"||password.length<6)return json(res,400,{error:"Enter a valid name, email and password (minimum 6 characters)."});
     if(!["email","telegram"].includes(verificationMethod))return json(res,400,{error:"Choose email or Telegram verification."});
     if(verificationMethod==="telegram"&&!phone)return json(res,400,{error:"Enter a valid phone number with country code."});
     if(verificationMethod==="telegram"&&(!process.env.TELEGRAM_BOT_TOKEN||!process.env.TELEGRAM_BOT_USERNAME||!process.env.TELEGRAM_WEBHOOK_SECRET||!serviceSecret()))return json(res,503,{error:"Telegram verification is not configured."});
