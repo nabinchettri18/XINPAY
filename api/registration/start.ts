@@ -7,7 +7,8 @@ export default async function handler(req:VercelRequest,res:VercelResponse){
   if(!method(req,res,"POST"))return;
   if(!originAllowed(req))return json(res,403,{error:"Origin not allowed"});
   try{
-    const {fullName,password,referralCode}=req.body||{};\n    const suppliedEmail=String(req.body?.email||"").trim().toLowerCase();
+    const {fullName,password,referralCode}=req.body||{};
+    const suppliedEmail=String(req.body?.email||"").trim().toLowerCase();
     const verificationMethod=String(req.body?.verificationMethod||"email");
     const phone=verificationMethod==="telegram"?normalizePhone(String(req.body?.phone||"")):"";
     if(typeof fullName!=="string"||fullName.trim().length<2||fullName.trim().length>80||typeof password!=="string"||password.length<6)return json(res,400,{error:"Enter a valid name and password (minimum 6 characters)."});
