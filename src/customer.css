@@ -1427,3 +1427,29 @@
     max-width: 640px !important;
   }
 }
+
+
+/* Final auth layout correction: the old two-column grid reserved a
+   440px second track, so the card could never grow on a phone. */
+.xp-auth-wrap > .xp-auth-layout {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  width: min(100%, 680px) !important;
+  max-width: 680px !important;
+  gap: 0 !important;
+}
+.xp-auth-wrap > .xp-auth-layout > .xp-auth-card {
+  grid-column: 1 / -1 !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+}
+@media (max-width: 760px) {
+  .xp-auth-wrap {
+    padding: 16px !important;
+  }
+  .xp-auth-wrap > .xp-auth-layout {
+    width: 100% !important;
+    max-width: 680px !important;
+  }
+}
