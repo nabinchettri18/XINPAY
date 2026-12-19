@@ -2584,3 +2584,22 @@
     width:100%!important;min-width:0!important;
   }
 }
+
+
+/* Center the registration panel on mobile instead of offsetting it sideways */
+@media(max-width:600px){
+  .xp-auth-wrap{
+    display:flex!important;justify-content:center!important;align-items:flex-start!important;
+    width:100%!important;min-width:0!important;box-sizing:border-box!important;
+    padding:14px!important;overflow-x:hidden!important;
+  }
+  .xp-auth-wrap .xp-auth-layout{
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+    width:100%!important;max-width:480px!important;min-width:0!important;
+    margin:0 auto!important;justify-self:center!important;
+  }
+  .xp-auth-wrap .xp-auth-card{
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    margin:0!important;box-sizing:border-box!important;
+  }
+}
