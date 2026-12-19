@@ -20,7 +20,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     if (!["registration", "subscription", "gaming_fund", "wallet_topup"].includes(paymentType) || !requestId || requestId.length > 128) return json(res, 400, { error: "Invalid payment notification request." });
 
     const table = paymentType === "registration" ? "registration_fee_requests" : paymentType === "subscription" ? "subscription_payment_requests" : paymentType === "gaming_fund" ? "gaming_fund_payment_requests" : "customer_wallet_topup_requests";
-    const idColumn = paymentType === "registration" ? "user_id" : "id";
+    const idColumn = "id";
     const columns = paymentType === "registration" ? "user_id,amount_minor,status,admin_note,utr" : "customer_id,amount_minor,status,admin_note,utr";
     const { data: row, error: rowError } = await db.from(table).select(columns).eq(idColumn, requestId).maybeSingle();
     if (rowError) throw rowError;
