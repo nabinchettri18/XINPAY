@@ -1415,22 +1415,3 @@
     padding: 19px 16px 16px !important;
   }
 }
-
-
-/* EASEPAY mobile navigation drawer — warm cream theme */
-.xp-mobile-drawer{
-  background:#F6F0E5!important;
-  color:#17243A!important;
-  border:1px solid #E7DDCC!important;
-  box-shadow:18px 0 45px rgba(30,41,59,.18)!important;
-}
-.xp-drawer-head{border-bottom-color:#E4D9C8!important}
-.xp-drawer-close{border:1px solid #E2D7C6!important;background:#EEE5D8!important;color:#26364B!important}
-.xp-drawer-account strong{color:#17243A!important}
-.xp-drawer-account small{color:#64748B!important}
-.xp-drawer-label{color:#7B8798!important}
-.xp-mobile-drawer>button{color:#334155!important}
-.xp-mobile-drawer>button.active{background:#DCE9FA!important;border-color:#B8D0F2!important;color:#174A86!important;box-shadow:inset 3px 0 #2563EB!important}
-.xp-drawer-footer{border-top-color:#E4D9C8!important;color:#64748B!important}
-.xp-drawer-footer button{border:1px solid #D7CBB9!important;background:#EEE5D8!important;color:#26364B!important}
-.xp-mobile-drawer .xp-avatar{background:#E3EAF4!important;color:#245AA6!important}
