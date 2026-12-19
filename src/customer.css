@@ -1621,3 +1621,177 @@
   .xp-payment-qr-frame svg{width:min(100%,196px);max-width:196px}
   .xp-payment-upi-card>strong{font-size:14px}
 }
+
+
+/* Checkout v2: fix oversized QR and make the mobile payment area compact */
+.xp-shell .xp-collect-view{
+  box-sizing:border-box;
+  width:min(100%,900px);
+  max-width:900px;
+  margin:0 auto;
+  padding:clamp(16px,3vw,28px);
+  text-align:left;
+  background:#fff;
+  border:1px solid #e7edf3;
+  border-radius:18px;
+  box-shadow:0 10px 34px rgba(20,40,65,.07);
+}
+.xp-shell .xp-collect-view .xp-payment-summary{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(220px,.8fr);
+  gap:16px;
+  align-items:center;
+  margin:0 0 18px;
+  padding:0 0 18px;
+  border-bottom:1px solid #edf1f5;
+}
+.xp-shell .xp-collect-view .xp-payment-summary-copy{
+  text-align:left;
+  padding:4px 0;
+}
+.xp-shell .xp-collect-view .xp-payment-summary-copy h2{
+  margin:7px 0 5px;
+  font-size:clamp(30px,5vw,42px);
+  letter-spacing:-1.2px;
+}
+.xp-shell .xp-collect-view .xp-payment-plan-chip{
+  min-width:0;
+  padding:13px 15px;
+  border:1px solid #e5ebf2;
+  border-left:3px solid #2563eb;
+  border-radius:12px;
+  background:#f8fafc;
+}
+.xp-shell .xp-collect-view .xp-collect-methods{
+  display:grid;
+  grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+  gap:14px;
+  align-items:stretch;
+}
+.xp-shell .xp-collect-view .xp-payment-qr-card,
+.xp-shell .xp-collect-view .xp-payment-upi-card{
+  min-width:0;
+  box-sizing:border-box;
+  padding:17px;
+  border:1px solid #e3eaf2;
+  border-radius:14px;
+  background:#fff;
+  box-shadow:0 3px 12px rgba(20,40,65,.035);
+}
+.xp-shell .xp-collect-view .xp-payment-qr-frame{
+  box-sizing:border-box;
+  width:100%;
+  max-width:224px;
+  padding:9px;
+  margin:0 auto;
+  border:1px solid #edf1f5;
+  border-radius:12px;
+  background:#fff;
+}
+.xp-shell .xp-collect-view .xp-payment-qr-frame svg{
+  display:block;
+  width:190px !important;
+  height:190px !important;
+  max-width:100% !important;
+  padding:0 !important;
+}
+.xp-shell .xp-collect-view .xp-payment-qr-card>strong{
+  margin-top:4px;
+  font-size:14px;
+  text-align:center;
+}
+.xp-shell .xp-collect-view .xp-payment-qr-card>small{
+  font-size:11px;
+  line-height:1.45;
+  text-align:center;
+}
+.xp-shell .xp-collect-view .xp-payment-disclaimer{
+  max-width:260px;
+  font-size:10px;
+  line-height:1.4;
+  text-align:center;
+}
+.xp-shell .xp-collect-view .xp-payment-upi-card{
+  justify-content:flex-start;
+  align-items:stretch;
+  gap:11px;
+  text-align:left;
+}
+.xp-shell .xp-collect-view .xp-payment-upi-card>strong{
+  box-sizing:border-box;
+  display:block;
+  width:100%;
+  padding:12px;
+  border:1px solid #e5ebf2;
+  border-radius:10px;
+  background:#f8fafc;
+  color:#172b46;
+  font-size:13px;
+  line-height:1.45;
+  overflow-wrap:anywhere;
+  word-break:normal;
+  text-align:left;
+}
+.xp-shell .xp-collect-view .xp-payment-upi-card .xp-secondary{
+  min-height:44px;
+  border:1px solid #d8e1ec;
+  border-radius:9px;
+  background:#fff;
+  color:#2563eb;
+  font-weight:700;
+}
+.xp-shell .xp-collect-view .xp-payment-upi-card .xp-pay-now{
+  min-height:48px;
+  border:0;
+  border-radius:9px;
+  background:#2563eb;
+  color:#fff;
+  font-weight:750;
+  box-shadow:0 4px 12px rgba(37,99,235,.16);
+}
+.xp-shell .xp-collect-view .xp-payment-upi-card>p{
+  margin:0;
+  color:#7a899b;
+  font-size:10px;
+  line-height:1.4;
+  text-align:center;
+}
+@media(max-width:640px){
+  .xp-shell .xp-collect-view{
+    width:100%;
+    padding:14px;
+    border-radius:14px;
+    box-shadow:0 5px 20px rgba(20,40,65,.05);
+  }
+  .xp-shell .xp-collect-view .xp-payment-summary{
+    grid-template-columns:1fr;
+    gap:9px;
+    margin-bottom:12px;
+    padding-bottom:12px;
+  }
+  .xp-shell .xp-collect-view .xp-payment-summary-copy h2{font-size:30px}
+  .xp-shell .xp-collect-view .xp-payment-plan-chip{padding:10px 12px}
+  .xp-shell .xp-collect-view .xp-collect-methods{
+    grid-template-columns:1fr;
+    gap:10px;
+  }
+  .xp-shell .xp-collect-view .xp-payment-qr-card,
+  .xp-shell .xp-collect-view .xp-payment-upi-card{
+    padding:14px;
+    border-radius:12px;
+  }
+  .xp-shell .xp-collect-view .xp-payment-qr-frame{
+    max-width:194px;
+    padding:7px;
+  }
+  .xp-shell .xp-collect-view .xp-payment-qr-frame svg{
+    width:176px !important;
+    height:176px !important;
+    max-width:100% !important;
+  }
+  .xp-shell .xp-collect-view .xp-payment-upi-card>strong{
+    font-size:12px;
+    padding:10px;
+  }
+  .xp-shell .xp-collect-view .xp-payment-upi-card .xp-pay-now{min-height:46px}
+}
