@@ -12,6 +12,7 @@ import telegramVerificationStart from "../server/api-handlers/telegram/verificat
 import telegramVerificationStatus from "../server/api-handlers/telegram/verification/status.js";
 import telegramVerificationVerify from "../server/api-handlers/telegram/verification/verify.js";
 import telegramWebhook from "../server/api-handlers/telegram/webhook.js";
+import telegramPaymentNotify from "../server/api-handlers/telegram/payment-notify.js";
 
 const routes: Record<string, (req: VercelRequest, res: VercelResponse) => unknown> = {
   "registration/approve": registrationApprove,
@@ -27,6 +28,7 @@ const routes: Record<string, (req: VercelRequest, res: VercelResponse) => unknow
   "telegram/verification/status": telegramVerificationStatus,
   "telegram/verification/verify": telegramVerificationVerify,
   "telegram/webhook": telegramWebhook,
+  "telegram/payment-notify": telegramPaymentNotify,
 };
 
 export default function handler(req: VercelRequest, res: VercelResponse) {
