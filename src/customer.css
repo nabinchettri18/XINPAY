@@ -1351,29 +1351,39 @@
 }
 
 
-/* Unified customer authentication card sizing: sign-in and registration */
+/* Single source of truth for the customer authentication layout.
+   CustomerAuth renders one card only, so never reserve a second grid track. */
+.xp-auth-wrap {
+  width: 100% !important;
+  min-height: 100svh !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 24px !important;
+}
 .xp-auth-wrap > .xp-auth-layout {
+  display: block !important;
   width: min(100%, 680px) !important;
   max-width: 680px !important;
   min-width: 0 !important;
-  margin-inline: auto !important;
-  display: grid !important;
-  grid-template-columns: minmax(0, 1fr) !important;
-  justify-items: stretch !important;
+  margin: 0 auto !important;
 }
- .xp-auth-layout > .xp-auth-card {
+.xp-auth-wrap > .xp-auth-layout > .xp-auth-card {
+  display: grid !important;
   width: 100% !important;
   max-width: none !important;
   min-width: 0 !important;
   box-sizing: border-box !important;
 }
 .xp-auth-card-brand {
-  width: 100% !important;
   display: flex !important;
-  justify-content: center !important;
+  width: 100% !important;
   align-items: center !important;
+  justify-content: center !important;
 }
 .xp-auth-card-brand .easepay-logo {
+  display: block !important;
   width: min(232px, 78%) !important;
   max-width: 100% !important;
   height: auto !important;
@@ -1381,75 +1391,27 @@
 }
 @media (max-width: 760px) {
   .xp-auth-wrap {
-    width: 100% !important;
-    box-sizing: border-box !important;
-    padding-left: 16px !important;
-    padding-right: 16px !important;
+    min-height: 100svh !important;
+    padding: 16px !important;
+    align-items: center !important;
   }
-   .xp-auth-wrap > .xp-auth-layout {
+  .xp-auth-wrap > .xp-auth-layout {
     width: 100% !important;
     max-width: 680px !important;
   }
-   .xp-auth-layout > .xp-auth-card {
+  .xp-auth-wrap > .xp-auth-layout > .xp-auth-card {
     width: 100% !important;
     max-width: none !important;
-    padding: 17px 18px 15px !important;
+    padding: 22px 20px 18px !important;
   }
   .xp-auth-card-brand .easepay-logo {
-    width: min(220px, 76%) !important;
-    max-height: 62px !important;
+    width: min(232px, 78%) !important;
+    max-height: 64px !important;
   }
 }
-
-
-/* Authoritative customer login/register dimensions.
-   The base .xp-auth-card width: min(440px, 100%) was still capping
-   the card even after the outer layout was widened. */
-.xp-auth-wrap > .xp-auth-layout {
-  width: min(100%, 640px) !important;
-  max-width: 640px !important;
-  min-width: 0 !important;
-  margin-inline: auto !important;
-}
-.xp-auth-wrap > .xp-auth-layout > .xp-auth-card {
-  width: 100% !important;
-  max-width: none !important;
-  min-width: 0 !important;
-  box-sizing: border-box !important;
-}
-@media (max-width: 760px) {
-  .xp-auth-wrap {
-    padding-left: 16px !important;
-    padding-right: 16px !important;
-  }
-  .xp-auth-wrap > .xp-auth-layout {
-    width: 100% !important;
-    max-width: 640px !important;
-  }
-}
-
-
-/* Final auth layout correction: the old two-column grid reserved a
-   440px second track, so the card could never grow on a phone. */
-.xp-auth-wrap > .xp-auth-layout {
-  display: grid !important;
-  grid-template-columns: minmax(0, 1fr) !important;
-  width: min(100%, 680px) !important;
-  max-width: 680px !important;
-  gap: 0 !important;
-}
-.xp-auth-wrap > .xp-auth-layout > .xp-auth-card {
-  grid-column: 1 / -1 !important;
-  width: 100% !important;
-  max-width: none !important;
-  min-width: 0 !important;
-}
-@media (max-width: 760px) {
-  .xp-auth-wrap {
-    padding: 16px !important;
-  }
-  .xp-auth-wrap > .xp-auth-layout {
-    width: 100% !important;
-    max-width: 680px !important;
+@media (max-width: 380px) {
+  .xp-auth-wrap { padding: 12px !important; }
+  .xp-auth-wrap > .xp-auth-layout > .xp-auth-card {
+    padding: 19px 16px 16px !important;
   }
 }
