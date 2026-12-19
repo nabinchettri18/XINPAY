@@ -1400,3 +1400,30 @@
     max-height: 62px !important;
   }
 }
+
+
+/* Authoritative customer login/register dimensions.
+   The base .xp-auth-card width: min(440px, 100%) was still capping
+   the card even after the outer layout was widened. */
+.xp-auth-wrap > .xp-auth-layout {
+  width: min(100%, 640px) !important;
+  max-width: 640px !important;
+  min-width: 0 !important;
+  margin-inline: auto !important;
+}
+.xp-auth-wrap > .xp-auth-layout > .xp-auth-card {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+@media (max-width: 760px) {
+  .xp-auth-wrap {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+  .xp-auth-wrap > .xp-auth-layout {
+    width: 100% !important;
+    max-width: 640px !important;
+  }
+}
