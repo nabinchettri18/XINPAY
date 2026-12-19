@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { supabaseAdmin } from "../../api/_lib/supabase.js";
-import { json, method, originAllowed, limited, requestIp, hash, tokenHex, normalizePhone, serviceSecret } from "../../api/_lib/telegram.js";
+import { supabaseAdmin } from "../../../api/_lib/supabase.js";
+import { json, method, originAllowed, limited, requestIp, hash, tokenHex, normalizePhone, serviceSecret } from "../../../api/_lib/telegram.js";
 import { randomUUID } from "node:crypto";
 
 export default async function handler(req:VercelRequest,res:VercelResponse){

@@ -1,5 +1,5 @@
 import type {VercelRequest,VercelResponse} from "@vercel/node";
-import {supabaseAdmin} from "../../api/_lib/supabase.js";
+import {supabaseAdmin} from "../../../api/_lib/supabase.js";
 import {createClient} from "@supabase/supabase-js";
 const out=(r:VercelResponse,s:number,b:any)=>r.status(s).json(b);
 export default async function handler(req:VercelRequest,res:VercelResponse){

@@ -1,6 +1,6 @@
 import type {VercelRequest,VercelResponse} from "@vercel/node";
-import {supabaseAdmin} from "../../../api/_lib/supabase.js";
-import {json,method,originAllowed,limited,requestIp} from "../../../api/_lib/telegram.js";
+import {supabaseAdmin} from "../../../../api/_lib/supabase.js";
+import {json,method,originAllowed,limited,requestIp} from "../../../../api/_lib/telegram.js";
 export default async function handler(req:VercelRequest,res:VercelResponse){
  if(!method(req,res,"GET"))return;if(!originAllowed(req))return json(res,403,{error:"Origin not allowed"});
  const id=String(req.query.id||"");if(!/^[0-9a-f-]{36}$/i.test(id))return json(res,400,{error:"Invalid verification request."});
