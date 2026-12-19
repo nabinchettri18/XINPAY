@@ -33,11 +33,15 @@ const routes: Record<string, (req: VercelRequest, res: VercelResponse) => unknow
 
 export default function handler(req: VercelRequest, res: VercelResponse) {
   const rawPath = req.query.path;
-  const path = (Array.isArray(rawPath) ? rawPath : [rawPath])
-    .filter(Boolean)
-    .join("/")
-    .replace(/^api\\//, "")
-    .replace(/\\/$/, "");
+  const joinedPath = (Array.isArray(rawPath) ? rawPath : [rawPath])
+    .filter((part): part is string => typeof part === "string" && part.length > 0)
+    .join("/");
+  const withoutApiPrefix = joinedPath.startsWith("api/")
+    ? joinedPath.slice(4)
+    : joinedPath;
+  const path = withoutApiPrefix.endsWith("/")
+    ? withoutApiPrefix.slice(0, -1)
+    : withoutApiPrefix;
   const route = routes[path];
   if (!route) return res.status(404).json({ error: "API route not found." });
   return route(req, res);
