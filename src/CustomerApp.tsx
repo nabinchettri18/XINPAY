@@ -251,7 +251,32 @@ function RegistrationTelegramStage({request,verificationId,telegramUrl,onVerifie
  const [status,setStatus]=useState<string>("pending_link");const [otp,setOtp]=useState("");const [busy,setBusy]=useState(false);const [error,setError]=useState("");
  useEffect(()=>{let stopped=false;const poll=async()=>{try{const url="/api/registration/telegram/status?requestId="+encodeURIComponent(request.requestId)+"&token="+encodeURIComponent(request.token)+"&verificationId="+encodeURIComponent(verificationId);const r=await fetch(url,{cache:"no-store"});const d=await r.json().catch(()=>({}));if(!stopped&&r.ok){setStatus(d.status||"");if(d.status==="verified")onVerified();}}catch{}};poll();const timer=window.setInterval(poll,3000);return()=>{stopped=true;window.clearInterval(timer)}},[request,verificationId,onVerified]);
  async function verify(){setBusy(true);setError("");try{const r=await fetch("/api/registration/telegram/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({requestId:request.requestId,token:request.token,verificationId,otp})});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||"OTP verification failed");onVerified();}catch(e){setError(e instanceof Error?e.message:"OTP verification failed.");}finally{setBusy(false)}}
- return <div className="xp-reg-payment-heading"><span className="xp-reg-step">STEP 1 OF 2</span><h1>Verify with Telegram</h1><p>Open the EASEPAY Telegram bot, press Start, and share your own phone contact.</p><div className="xp-telegram-status">{status==="otp_sent"?"OTP sent to your Telegram chat. Enter it below.":status==="linked"?"Telegram connected. Waiting for OTP…":status==="expired"||status==="failed"?"Verification expired. Cancel and restart registration.":"Waiting for Telegram connection. The link expires in 10 minutes."}</div><a className="xp-secondary" href={telegramUrl} target="_blank" rel="noopener noreferrer">Open Telegram bot</a>{status==="otp_sent"&&<><label className="xp-auth-field"><span>6-digit Telegram OTP</span><input inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={otp} onChange={e=>setOtp(e.target.value.replace(/\D/g,"").slice(0,6))} placeholder="Enter OTP"/></label><button type="button" className="xp-primary xp-auth-submit" disabled={busy||otp.length!==6} onClick={verify}>{busy?"Verifying…":"Verify OTP and continue"}</button></>}{error&&<div className="xp-proof-error" role="alert">{error}</div>}<button type="button" className="xp-auth-resend" onClick={onCancel}>Cancel registration</button></div>;
+ const expired=status==="expired"||status==="failed";
+ const otpSent=status==="otp_sent";
+ const linked=status==="linked";
+ return <div className="xp-reg-payment-heading xp-telegram-stage">
+   <div className="xp-telegram-stage-brand"><span className="xp-telegram-stage-icon">✈</span><span>SECURE ACCOUNT VERIFICATION</span></div>
+   <span className="xp-reg-step">STEP 1 OF 2</span>
+   <h1>Verify your phone</h1>
+   <p className="xp-telegram-stage-intro">Connect your Telegram account to confirm that you own the mobile number entered during registration.</p>
+   <div className="xp-telegram-progress" aria-label="Registration progress"><span className="active"><i>1</i><b>Verify phone</b></span><em/><span><i>2</i><b>Registration fee</b></span></div>
+   <section className={"xp-telegram-state-card "+(otpSent?"is-otp":expired?"is-error":"")}>
+     <div className="xp-telegram-state-icon">{otpSent?"✓":expired?"!":"◷"}</div>
+     <div><strong>{otpSent?"OTP sent to Telegram":linked?"Telegram connected":expired?"Verification link expired":"Waiting for Telegram"}</strong>
+     <p>{otpSent?"Enter the six-digit code sent by the EASEPAY verification bot.":linked?"Your Telegram account is linked. Follow the bot instructions to receive your OTP.":expired?"This verification session has expired. Cancel and start registration again.":"Open the bot, press Start, then tap “Share my phone number” in Telegram. Your contact must match the number entered above."}</p></div>
+   </section>
+   <div className="xp-telegram-steps">
+     <div className={status!=="pending_link"?"done":""}><span>1</span><p><b>Open the bot</b><small>Start a chat with EASEPAY Verification.</small></p></div>
+     <div className={linked||otpSent?"done":""}><span>2</span><p><b>Share your contact</b><small>Use Telegram’s Share my phone number button.</small></p></div>
+     <div className={otpSent?"done":""}><span>3</span><p><b>Enter your OTP</b><small>Use the six-digit code sent by the bot.</small></p></div>
+   </div>
+   {!otpSent&&!expired&&<a className="xp-telegram-open-button" href={telegramUrl} target="_blank" rel="noopener noreferrer"><span>✈</span><span>Open Telegram</span><span>↗</span></a>}
+   {otpSent&&<div className="xp-telegram-otp-panel"><label className="xp-auth-field"><span>6-DIGIT VERIFICATION CODE</span><input className="xp-telegram-otp-input" inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={otp} onChange={e=>setOtp(e.target.value.replace(/\D/g,"").slice(0,6))} placeholder="000000"/></label><small>Code expires 5 minutes after it was sent. Never share it with anyone.</small><button type="button" className="xp-primary xp-auth-submit" disabled={busy||otp.length!==6} onClick={verify}>{busy?"Verifying…":"Verify and continue"}</button></div>}
+   {expired&&<button type="button" className="xp-primary xp-auth-submit" onClick={onCancel}>Restart registration</button>}
+   {error&&<div className="xp-proof-error" role="alert">{error}</div>}
+   <button type="button" className="xp-telegram-cancel" onClick={onCancel}>Cancel registration</button>
+   <div className="xp-telegram-secure-note"><span>♧</span> Your verification is encrypted and securely processed.</div>
+ </div>;
 }
 
 function CustomerAuth(){
