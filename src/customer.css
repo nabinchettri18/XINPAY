@@ -2603,3 +2603,10 @@
     margin:0!important;box-sizing:border-box!important;
   }
 }
+
+
+/* Light-weight activation heading on subscription plans */
+.xp-overview-plans .xp-panel-heading h3 .xp-activate-panel-heading{
+  color:#a3afbf!important;font-weight:400!important;
+  letter-spacing:-.45px!important;
+}
