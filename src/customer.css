@@ -1415,3 +1415,41 @@
     padding: 19px 16px 16px !important;
   }
 }
+
+/* Premium subscription checkout and UPI app chooser */
+.xp-payment-summary{display:grid;gap:14px;text-align:left;margin:8px 0 22px}
+.xp-payment-summary-copy{padding:8px 4px 12px;text-align:center}
+.xp-payment-overline{font-size:10px;font-weight:800;letter-spacing:1.7px;color:#6684a5}
+.xp-payment-summary-copy h2{font-size:clamp(32px,7vw,46px);line-height:1.1;letter-spacing:-1.4px;color:#14243a;margin:10px 0 8px}
+.xp-payment-summary-copy p{margin:0;color:#718096;font-size:13px}
+.xp-payment-plan-chip{display:grid;gap:5px;padding:16px 18px;border:1px solid #dce6f1;border-left:4px solid #2563eb;border-radius:15px;background:#f7faff}
+.xp-payment-plan-chip span{font-size:11px;color:#718096;font-weight:650}
+.xp-payment-plan-chip strong{font-size:15px;color:#1d2c43}
+.xp-payment-qr-card{padding:20px 14px 17px;border:1px solid #dce6f1;border-radius:20px;background:#f5f9ff;gap:10px}
+.xp-payment-qr-frame{display:grid;place-items:center;padding:15px;background:white;border:1px solid #e1e8f0;border-radius:18px;max-width:100%}
+.xp-payment-qr-frame svg{width:min(100%,210px);height:auto;padding:0!important;background:white!important;border-radius:0!important}
+.xp-payment-qr-card>strong{font-size:16px;color:#1c2c43}
+.xp-payment-qr-card>small{font-size:12px;color:#718096}
+.xp-payment-disclaimer{font-size:10px;color:#8291a3;margin-top:4px}
+.xp-payment-upi-card{padding:20px;border:1px solid #dce6f1;border-radius:20px;background:#f5f9ff;gap:12px}
+.xp-payment-upi-card>strong{font-size:clamp(13px,3.5vw,17px);line-height:1.5;color:#1d2c43}
+.xp-payment-upi-card>p{margin:0;font-size:11px;color:#718096}
+.xp-payment-upi-card .xp-secondary{background:white;border-color:#d3deeb;color:#2563eb}
+.xp-pay-now{width:100%;min-height:52px;display:flex;align-items:center;justify-content:center;gap:9px;margin-top:2px;font-size:15px}
+.xp-upi-picker-backdrop{position:fixed;inset:0;z-index:1000;background:rgba(5,15,30,.58);display:flex;align-items:flex-end;justify-content:center;padding:16px;backdrop-filter:blur(5px)}
+.xp-upi-picker{width:min(460px,100%);background:#fff;border:1px solid #dce5ef;border-radius:24px;padding:20px;box-shadow:0 24px 80px #07162955;color:#172b46}
+.xp-upi-picker-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.xp-upi-picker-head span{font-size:9px;font-weight:800;letter-spacing:1.5px;color:#6684a5}
+.xp-upi-picker-head h3{margin:5px 0 0;font-size:21px;color:#172b46}
+.xp-upi-picker-head>button{width:36px;height:36px;border:0;border-radius:10px;background:#f0f4f8;color:#53657a;display:grid;place-items:center}
+.xp-upi-picker-amount{font-size:24px;font-weight:800;color:#172b46;margin:16px 0}
+.xp-upi-app-option{width:100%;display:flex;align-items:center;gap:12px;padding:12px 10px;border:1px solid #e4ebf3;border-radius:14px;background:#fff;text-align:left;margin:8px 0;color:#172b46}
+.xp-upi-app-option>span:nth-child(2){display:grid;gap:3px;flex:1}
+.xp-upi-app-option strong{font-size:14px}
+.xp-upi-app-option small{font-size:11px;color:#8190a2}
+.xp-upi-app-option>svg{color:#8291a3}
+.xp-upi-app-icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:18px;font-weight:850;color:#fff}
+.xp-gpay{background:#4285f4}.xp-phonepe{background:#5f259f}.xp-paytm{background:#00a5e8}.xp-bhim{background:#ed8b27}
+.xp-upi-other{width:100%;border:0;background:#edf4ff;color:#2563eb;border-radius:12px;padding:13px;font-size:13px;font-weight:750;margin-top:6px}
+.xp-upi-picker-note{display:block;text-align:center;color:#8a98a8;font-size:10px;line-height:1.5;margin:12px 8px 0}
+@media(min-width:700px){.xp-upi-picker-backdrop{align-items:center}.xp-collect-methods:has(.xp-payment-qr-card){grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:18px}.xp-payment-qr-card{padding:24px}}
