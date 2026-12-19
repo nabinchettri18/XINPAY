@@ -1,17 +1,17 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import registrationApprove from "./_lib/handlers/registration/approve.js";
-import registrationStart from "./_lib/handlers/registration/start.js";
-import registrationSubmit from "./_lib/handlers/registration/submit.js";
-import registrationTelegramStatus from "./_lib/handlers/registration/telegram/status.js";
-import registrationTelegramVerify from "./_lib/handlers/registration/telegram/verify.js";
-import telegramLoginStart from "./_lib/handlers/telegram/login/start.js";
-import telegramLoginStatus from "./_lib/handlers/telegram/login/status.js";
-import telegramLoginVerify from "./_lib/handlers/telegram/login/verify.js";
-import telegramVerificationPhone from "./_lib/handlers/telegram/verification/phone.js";
-import telegramVerificationStart from "./_lib/handlers/telegram/verification/start.js";
-import telegramVerificationStatus from "./_lib/handlers/telegram/verification/status.js";
-import telegramVerificationVerify from "./_lib/handlers/telegram/verification/verify.js";
-import telegramWebhook from "./_lib/handlers/telegram/webhook.js";
+import registrationApprove from "../server/api-handlers/registration/approve.js";
+import registrationStart from "../server/api-handlers/registration/start.js";
+import registrationSubmit from "../server/api-handlers/registration/submit.js";
+import registrationTelegramStatus from "../server/api-handlers/registration/telegram/status.js";
+import registrationTelegramVerify from "../server/api-handlers/registration/telegram/verify.js";
+import telegramLoginStart from "../server/api-handlers/telegram/login/start.js";
+import telegramLoginStatus from "../server/api-handlers/telegram/login/status.js";
+import telegramLoginVerify from "../server/api-handlers/telegram/login/verify.js";
+import telegramVerificationPhone from "../server/api-handlers/telegram/verification/phone.js";
+import telegramVerificationStart from "../server/api-handlers/telegram/verification/start.js";
+import telegramVerificationStatus from "../server/api-handlers/telegram/verification/status.js";
+import telegramVerificationVerify from "../server/api-handlers/telegram/verification/verify.js";
+import telegramWebhook from "../server/api-handlers/telegram/webhook.js";
 
 const routes: Record<string, (req: VercelRequest, res: VercelResponse) => unknown> = {
   "registration/approve": registrationApprove,
