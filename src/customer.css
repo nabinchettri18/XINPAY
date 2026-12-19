@@ -2151,3 +2151,54 @@
     border-radius:16px!important;
   }
 }
+
+
+/* Checkout surface cleanup: remove the nested outer panel so each payment
+   section sits independently on the page's single light background. */
+.xp-shell .xp-payment-panel{
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  padding:0!important;
+}
+.xp-shell .xp-payment-panel>.xp-payment-stepper{
+  margin:0 0 22px!important;
+}
+.xp-shell .xp-payment-panel>.xp-checkout-selected{
+  background:#fff!important;
+  border:1px solid #e4eaf2!important;
+  border-radius:14px!important;
+  box-shadow:0 3px 12px rgba(20,40,65,.035)!important;
+  padding:16px!important;
+  margin:0 0 16px!important;
+}
+.xp-shell .xp-payment-summary{
+  background:#fff!important;
+  border:1px solid #e4eaf2!important;
+  border-radius:15px!important;
+  box-shadow:0 3px 12px rgba(20,40,65,.035)!important;
+  padding:18px!important;
+  margin:0 0 16px!important;
+}
+.xp-shell .xp-payment-summary-copy{padding:0!important}
+.xp-shell .xp-payment-summary{border-bottom:1px solid #e4eaf2!important}
+.xp-shell .xp-unified-upi-checkout{
+  background:#fff!important;
+  border:1px solid #e4eaf2!important;
+  border-radius:16px!important;
+  box-shadow:0 4px 16px rgba(20,40,65,.04)!important;
+}
+.xp-shell .xp-proof-submit{
+  background:#fff!important;
+  border:1px solid #e4eaf2!important;
+  border-radius:16px!important;
+  box-shadow:0 4px 16px rgba(20,40,65,.04)!important;
+  margin:16px 0 0!important;
+  padding:20px!important;
+}
+@media(max-width:600px){
+  .xp-shell .xp-payment-panel{padding:0!important}
+  .xp-shell .xp-payment-summary{padding:16px!important;margin-bottom:14px!important}
+  .xp-shell .xp-proof-submit{padding:17px!important;margin-top:14px!important}
+}
