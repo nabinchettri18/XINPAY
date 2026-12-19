@@ -1,6 +1,6 @@
 import type {VercelRequest,VercelResponse} from "@vercel/node";
-import {supabaseAdmin} from "../../_lib/supabase.js";
-import {json,method,originAllowed,limited,requestIp,hash,serviceSecret,secureEqual} from "../../_lib/telegram.js";
+import {supabaseAdmin} from "../../../../api/_lib/supabase.js";
+import {json,method,originAllowed,limited,requestIp,hash,serviceSecret,secureEqual} from "../../../../api/_lib/telegram.js";
 export default async function handler(req:VercelRequest,res:VercelResponse){
  if(!method(req,res,"POST"))return;
  if(!originAllowed(req))return json(res,403,{error:"Origin not allowed"});

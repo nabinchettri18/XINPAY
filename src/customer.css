@@ -316,7 +316,6 @@
 .xp-activation-icon{background:#eaf2ff!important;color:#2563eb!important}
 
 /* Readability audit — global type system and contrast */
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
 .xp-shell,.xp-shell button,.xp-shell input,.xp-shell select,.xp-shell textarea{font-family:"Manrope",Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important}
 .xp-shell{font-size:14px;line-height:1.5}
 .xp-shell h1,.xp-shell h2,.xp-shell h3,.xp-shell h4,.xp-shell strong{letter-spacing:-.025em}
