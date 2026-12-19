@@ -2001,3 +2001,49 @@
   .xp-shell .xp-collect-view .xp-payment-qr-frame{padding:8px}
   .xp-shell .xp-collect-view .xp-payment-qr-frame svg{width:184px!important;height:184px!important}
 }
+
+/* Unified UPI checkout: QR, copyable ID and pay action in one surface */
+.xp-shell .xp-collect-view .xp-collect-methods{grid-template-columns:minmax(0,1fr);gap:12px}
+.xp-shell .xp-collect-view .xp-unified-upi-checkout{
+  display:flex;flex-direction:column;align-items:center;gap:16px;
+  width:100%;min-width:0;box-sizing:border-box;padding:20px;
+  border:1px solid #e5ebf3;border-radius:18px;
+  background:linear-gradient(155deg,#fff 0%,#f7faff 100%);
+  box-shadow:0 8px 24px rgba(20,40,65,.045);
+}
+.xp-shell .xp-unified-qr{
+  display:grid;place-items:center;padding:12px;
+  border:1px solid #e9eef4;border-radius:15px;background:#fff;
+  box-shadow:0 2px 8px rgba(20,40,65,.035);
+}
+.xp-shell .xp-unified-qr svg{display:block;width:min(100%,220px)!important;height:auto!important}
+.xp-shell .xp-unified-upi-row{
+  display:flex;align-items:center;gap:9px;width:100%;min-width:0;
+  box-sizing:border-box;padding:11px 12px;
+  border:1px solid #e5ebf2;border-radius:11px;background:#f8fafc;
+}
+.xp-shell .xp-unified-upi-label{
+  flex:0 0 auto;color:#8290a2;font-size:10px;font-weight:750;
+  letter-spacing:.7px;text-transform:uppercase;
+}
+.xp-shell .xp-unified-upi-row strong{
+  display:block;flex:1 1 auto;min-width:0;overflow:hidden;
+  color:#26384e;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:clamp(10px,2.8vw,13px);font-weight:650;
+  white-space:nowrap;text-overflow:ellipsis;line-height:1.4;
+}
+.xp-shell .xp-unified-upi-row button{
+  display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;
+  padding:0;border:1px solid #dce5ef;border-radius:8px;
+  color:#3268bd;background:#fff;
+}
+.xp-shell .xp-collect-view .xp-unified-upi-checkout .xp-pay-now{
+  min-height:50px;margin:0;border-radius:11px;font-weight:750;
+}
+@media(max-width:640px){
+  .xp-shell .xp-collect-view .xp-unified-upi-checkout{gap:13px;padding:15px;border-radius:15px}
+  .xp-shell .xp-unified-qr{padding:9px;border-radius:12px}
+  .xp-shell .xp-unified-qr svg{width:min(100%,196px)!important}
+  .xp-shell .xp-unified-upi-row{gap:7px;padding:9px}
+  .xp-shell .xp-unified-upi-row button{width:32px;height:32px;flex-basis:32px}
+}
