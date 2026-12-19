@@ -1,4 +1,5 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
+import { createClient } from "@supabase/supabase-js";
 import { supabaseAdmin } from "../../../api/_lib/supabase.js";
 import { json, method, originAllowed, telegram } from "../../../api/_lib/telegram.js";
 
@@ -12,7 +13,13 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const db = supabaseAdmin();
     const { data: auth, error: authError } = await db.auth.getUser(token);
     if (authError || !auth.user) return json(res, 401, { error: "Invalid session" });
-    const { data: isAdmin, error: roleError } = await db.rpc("is_xinpay_admin");
+    const url = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || "";
+    const key = process.env.SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_PUBLISHABLE_KEY || "";
+    const userDb = createClient(url, key, {
+      auth: { persistSession: false, autoRefreshToken: false },
+      global: { headers: { Authorization: "Bearer " + token } },
+    });
+    const { data: isAdmin, error: roleError } = await userDb.rpc("is_xinpay_admin");
     if (roleError || isAdmin !== true) return json(res, 403, { error: "Admin access required" });
 
     const paymentType = String(req.body?.paymentType || "") as PaymentType;
@@ -20,12 +27,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     if (!["registration", "subscription", "gaming_fund", "wallet_topup"].includes(paymentType) || !requestId || requestId.length > 128) return json(res, 400, { error: "Invalid payment notification request." });
 
     const table = paymentType === "registration" ? "registration_fee_requests" : paymentType === "subscription" ? "subscription_payment_requests" : paymentType === "gaming_fund" ? "gaming_fund_payment_requests" : "customer_wallet_topup_requests";
-    const idColumn = "id";
     const columns = paymentType === "registration" ? "user_id,amount_minor,status,admin_note,utr" : "customer_id,amount_minor,status,admin_note,utr";
-    const { data: row, error: rowError } = await db.from(table).select(columns).eq(idColumn, requestId).maybeSingle();
+    const { data: row, error: rowError } = await db.from(table).select(columns).eq("id", requestId).maybeSingle();
     if (rowError) throw rowError;
     if (!row || !["approved", "rejected"].includes(row.status)) return json(res, 409, { error: "Payment has not been reviewed yet." });
-    const customerId = paymentType === "registration" ? row.user_id : row.customer_id;
+    const customerId = "user_id" in row ? row.user_id : row.customer_id;
     const decision = row.status as "approved" | "rejected";
 
     const { data: existing, error: existingError } = await db.from("telegram_payment_notifications").select("id,status").eq("payment_type", paymentType).eq("request_id", requestId).maybeSingle();
@@ -53,8 +59,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const reference = String(row.utr || requestId);
     const note = String(row.admin_note || "").trim();
     const message = decision === "approved"
-      ? "EASEPAY — PAYMENT VERIFIED\n\nYour " + label.toLowerCase() + " has been verified successfully.\n\nAmount: " + amount + "\nReference: " + reference + "\nStatus: APPROVED\n\nThank you for using EASEPAY."
-      : "EASEPAY — PAYMENT REJECTED\n\nYour " + label.toLowerCase() + " could not be verified.\n\nAmount: " + amount + "\nReference: " + reference + "\nStatus: REJECTED\nReason: " + (note || "Please contact EASEPAY support for details.") + "\n\nYou may review the reason and submit valid proof again.";
+      ? "EASEPAY — PAYMENT VERIFIED\\n\\nYour " + label.toLowerCase() + " has been verified successfully.\\n\\nAmount: " + amount + "\\nReference: " + reference + "\\nStatus: APPROVED\\n\\nThank you for using EASEPAY."
+      : "EASEPAY — PAYMENT REJECTED\\n\\nYour " + label.toLowerCase() + " could not be verified.\\n\\nAmount: " + amount + "\\nReference: " + reference + "\\nStatus: REJECTED\\nReason: " + (note || "Please contact EASEPAY support for details.") + "\\n\\nYou may review the reason and submit valid proof again.";
     try {
       await telegram("sendMessage", { chat_id: link.telegram_chat_id, text: message });
       const { error } = await db.from("telegram_payment_notifications").update({ status: "sent", sent_at: new Date().toISOString(), updated_at: new Date().toISOString(), error_message: null }).eq("payment_type", paymentType).eq("request_id", requestId);
