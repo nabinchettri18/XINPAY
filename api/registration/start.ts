@@ -10,7 +10,9 @@ export default async function handler(req:VercelRequest,res:VercelResponse){
     const {fullName,password,referralCode}=req.body||{};\n    const suppliedEmail=String(req.body?.email||"").trim().toLowerCase();
     const verificationMethod=String(req.body?.verificationMethod||"email");
     const phone=verificationMethod==="telegram"?normalizePhone(String(req.body?.phone||"")):"";
-    if(typeof fullName!=="string"||fullName.trim().length<2||fullName.trim().length>80||typeof email!=="string"||!/^\S+@\S+\.\S+$/.test(email)||typeof password!=="string"||password.length<6)return json(res,400,{error:"Enter a valid name, email and password (minimum 6 characters)."});
+    if(typeof fullName!=="string"||fullName.trim().length<2||fullName.trim().length>80||typeof password!=="string"||password.length<6)return json(res,400,{error:"Enter a valid name and password (minimum 6 characters)."});
+    if(verificationMethod==="email"&&(!suppliedEmail||!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(suppliedEmail)))return json(res,400,{error:"Enter a valid email address."});
+    const email=verificationMethod==="telegram"?"telegram-"+phone.replace(/\\D/g,"")+"@accounts.easepay.invalid":suppliedEmail;
     if(!["email","telegram"].includes(verificationMethod))return json(res,400,{error:"Choose email or Telegram verification."});
     if(verificationMethod==="telegram"&&!phone)return json(res,400,{error:"Enter a valid phone number with country code."});\n    if(verificationMethod==="email"&&(!suppliedEmail||!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(suppliedEmail)))return json(res,400,{error:"Enter a valid email address."});\n    const email=verificationMethod==="telegram"?"telegram-"+phone.replace(/\\D/g,"")+"@accounts.easepay.invalid":suppliedEmail;
     if(verificationMethod==="telegram"&&(!process.env.TELEGRAM_BOT_TOKEN||!process.env.TELEGRAM_BOT_USERNAME||!process.env.TELEGRAM_WEBHOOK_SECRET||!serviceSecret()))return json(res,503,{error:"Telegram verification is not configured."});
