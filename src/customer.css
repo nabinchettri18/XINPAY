@@ -2298,3 +2298,16 @@
   .xp-shell .xp-reg-qr-card,.xp-shell .xp-gaming-checkout .xp-gaming-payto{padding:14px!important}
   .xp-shell .xp-reg-proof-section,.xp-shell .xp-gaming-checkout{padding:14px!important}
 }
+
+
+/* Registration checkout lives outside the signed-in shell. */
+.xp-auth-wrap .xp-reg-qr-card{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:14px!important;padding:16px!important;margin:14px 0!important;background:#f7f9fc!important;border:1px solid #e2e8f0!important;border-radius:16px!important;box-shadow:0 3px 12px rgba(15,35,60,.035)!important}
+.xp-auth-wrap .xp-reg-qr-frame{display:block!important;width:min(100%,220px)!important;aspect-ratio:1!important;height:auto!important;box-sizing:border-box!important;padding:10px!important;margin:0 auto!important;background:#fff!important;border:1px solid #e5eaf0!important;border-radius:14px!important}
+.xp-auth-wrap .xp-reg-qr-label,.xp-auth-wrap .xp-reg-payee-name,.xp-auth-wrap .xp-reg-instructions{display:none!important}
+.xp-auth-wrap .xp-reg-payee{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;min-width:0!important;padding:12px!important;background:#fff!important;border:1px solid #e1e7ef!important;border-radius:11px!important}
+.xp-auth-wrap .xp-reg-payee strong{min-width:0!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;font-size:13px!important}
+.xp-auth-wrap .xp-reg-open-upi{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-height:50px!important;margin:0!important;border:0!important;border-radius:11px!important;background:#2563eb!important;color:#fff!important;font-size:15px!important;font-weight:750!important;text-decoration:none!important}
+.xp-auth-wrap .xp-reg-payment-heading p{display:none!important}
+.xp-auth-wrap .xp-reg-proof-section{display:grid!important;gap:10px!important;margin:14px 0!important;padding:15px!important;background:#fff!important;border:1px solid #e2e8f0!important;border-radius:15px!important}
+.xp-auth-wrap .xp-reg-proof-title{margin:0!important}
+.xp-auth-wrap .xp-reg-proof-section .xp-auth-field{margin:0!important}
