@@ -1898,3 +1898,106 @@
   .xp-shell .xp-upi-id-row>strong{font-size:10px}
   .xp-shell .xp-upi-copy{width:32px;height:32px;flex-basis:32px}
 }
+
+
+/* Checkout hierarchy: compact, single-source payment summary */
+.xp-shell .xp-collect-view .xp-payment-summary{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:12px;
+  margin:4px 0 16px;
+  padding:18px;
+  border:1px solid #e5ebf2;
+  border-radius:16px;
+  background:linear-gradient(145deg,#fff 0%,#f8faff 100%);
+  box-shadow:0 5px 18px rgba(20,40,65,.035);
+  text-align:left;
+}
+.xp-shell .xp-collect-view .xp-payment-summary-copy{
+  padding:0;
+  text-align:left;
+}
+.xp-shell .xp-collect-view .xp-payment-overline{
+  display:block;
+  color:#74849a;
+  font-size:10px;
+  letter-spacing:1.35px;
+}
+.xp-shell .xp-collect-view .xp-payment-summary-copy h2{
+  margin:6px 0 3px;
+  color:#172b43;
+  font-size:clamp(27px,6vw,36px);
+  line-height:1.08;
+  letter-spacing:-1px;
+  font-weight:780;
+}
+.xp-shell .xp-collect-view .xp-payment-summary-copy p{
+  color:#8794a5;
+  font-size:12px;
+}
+.xp-shell .xp-collect-view .xp-payment-plan-chip{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  min-width:0;
+  padding:11px 12px;
+  border:1px solid #e8edf4;
+  border-left:3px solid #3974df;
+  border-radius:10px;
+  background:#f7f9fc;
+}
+.xp-shell .xp-collect-view .xp-payment-plan-chip span{
+  flex:0 0 auto;
+  color:#8794a5;
+  font-size:10px;
+  font-weight:650;
+}
+.xp-shell .xp-collect-view .xp-payment-plan-chip strong{
+  min-width:0;
+  color:#34465d;
+  font-size:12px;
+  font-weight:700;
+  line-height:1.35;
+  text-align:right;
+}
+.xp-shell .xp-collect-view .xp-payment-qr-card{
+  gap:9px;
+  padding:18px 14px;
+  border:1px solid #e6ecf3;
+  border-radius:15px;
+  background:#f8faff;
+  box-shadow:0 5px 18px rgba(20,40,65,.025);
+}
+.xp-shell .xp-collect-view .xp-payment-qr-frame{
+  padding:10px;
+  border:1px solid #e8edf3;
+  border-radius:13px;
+  box-shadow:0 2px 8px rgba(20,40,65,.035);
+}
+.xp-shell .xp-collect-view .xp-payment-qr-card>strong{
+  margin-top:2px;
+  color:#25364b;
+  font-size:14px;
+  font-weight:700;
+}
+.xp-shell .xp-collect-view .xp-payment-qr-card>small{
+  color:#77869a;
+  font-size:11px;
+}
+.xp-shell .xp-collect-view .xp-payment-disclaimer{
+  max-width:300px;
+  color:#8b98a8;
+  font-size:10px;
+  line-height:1.45;
+  text-align:center;
+}
+@media(max-width:640px){
+  .xp-shell .xp-collect-view .xp-payment-summary{gap:10px;padding:15px;margin-bottom:12px}
+  .xp-shell .xp-collect-view .xp-payment-summary-copy h2{font-size:29px}
+  .xp-shell .xp-collect-view .xp-payment-plan-chip{padding:10px}
+  .xp-shell .xp-collect-view .xp-payment-plan-chip strong{font-size:11px}
+  .xp-shell .xp-collect-view .xp-payment-qr-card{padding:14px 12px;gap:8px}
+  .xp-shell .xp-collect-view .xp-payment-qr-frame{padding:8px}
+  .xp-shell .xp-collect-view .xp-payment-qr-frame svg{width:184px!important;height:184px!important}
+}
