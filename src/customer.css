@@ -2618,3 +2618,45 @@
   font-weight:900!important;text-transform:uppercase!important;
   letter-spacing:.35px!important;-webkit-text-stroke:.45px currentColor!important;
 }
+
+
+/* Telegram registration verification — focused mobile-first layout */
+.xp-telegram-stage{gap:16px!important}
+.xp-telegram-stage-brand{display:flex;align-items:center;gap:9px;color:#76baff;font-size:10px;font-weight:850;letter-spacing:1.45px;margin-bottom:2px}
+.xp-telegram-stage-icon{display:grid;place-items:center;width:32px;height:32px;border-radius:11px;background:#12375a;border:1px solid #245782;color:#62c8ff;font-size:17px}
+.xp-telegram-stage h1{font-size:clamp(27px,7vw,34px)!important;line-height:1.12!important;letter-spacing:-.8px!important;margin:0!important}
+.xp-telegram-stage-intro{font-size:14px!important;line-height:1.6!important;color:#aebfd2!important;max-width:48ch}
+.xp-telegram-progress{display:flex;align-items:center;gap:8px;padding:13px 14px;border:1px solid #203b58;border-radius:15px;background:#0a1a2c}
+.xp-telegram-progress>span{display:flex;align-items:center;gap:7px;min-width:0;color:#8196ad}
+.xp-telegram-progress>span.active{color:#dcecff}
+.xp-telegram-progress i{display:grid;place-items:center;flex:0 0 25px;height:25px;border-radius:50%;background:#17324e;color:#91a9c2;font-size:11px;font-style:normal;font-weight:850}
+.xp-telegram-progress>span.active i{background:#2563eb;color:white}
+.xp-telegram-progress b{font-size:11px;white-space:nowrap}
+.xp-telegram-progress em{height:1px;flex:1;background:#29415d;min-width:10px}
+.xp-telegram-state-card{display:flex;align-items:flex-start;gap:12px;padding:15px;border:1px solid #2b5277;border-radius:16px;background:linear-gradient(135deg,#102d49,#102239)}
+.xp-telegram-state-icon{display:grid;place-items:center;flex:0 0 34px;height:34px;border-radius:11px;background:#17436a;color:#80ceff;font-size:19px;font-weight:850}
+.xp-telegram-state-card strong{display:block;color:#e9f4ff;font-size:14px;margin:1px 0 5px}
+.xp-telegram-state-card p{margin:0!important;color:#b4c6d9!important;font-size:12px!important;line-height:1.55!important}
+.xp-telegram-state-card.is-otp{border-color:#17634f;background:linear-gradient(135deg,#10382f,#102a2c)}
+.xp-telegram-state-card.is-otp .xp-telegram-state-icon{background:#145c48;color:#8bf0c5}
+.xp-telegram-state-card.is-error{border-color:#70404a;background:#321d2a}
+.xp-telegram-steps{display:grid;gap:0;padding:2px 3px}
+.xp-telegram-steps>div{display:flex;align-items:flex-start;gap:11px;position:relative;padding:0 0 14px}
+.xp-telegram-steps>div:not(:last-child):after{content:"";position:absolute;left:13px;top:27px;bottom:0;width:1px;background:#29415c}
+.xp-telegram-steps>div>span{display:grid;place-items:center;flex:0 0 27px;height:27px;border:1px solid #34506c;border-radius:50%;background:#10243a;color:#a6bbd1;font-size:11px;font-weight:850}
+.xp-telegram-steps>div.done>span{background:#123f39;border-color:#23765e;color:#8cf0c6}
+.xp-telegram-steps p{display:grid;gap:3px;margin:0!important}
+.xp-telegram-steps b{color:#dce9f8;font-size:12px}
+.xp-telegram-steps small{color:#879db5;font-size:11px;line-height:1.4}
+.xp-telegram-open-button{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;padding:0 17px;border-radius:14px;background:linear-gradient(110deg,#2563eb,#087fc7);border:1px solid #3991ef;color:white!important;text-decoration:none!important;font-size:14px;font-weight:850;box-shadow:0 9px 22px #1261d933}
+.xp-telegram-open-button span:first-child{font-size:18px}
+.xp-telegram-open-button span:nth-child(2){flex:1}
+.xp-telegram-otp-panel{display:grid;gap:9px;padding:15px;border:1px solid #275b56;border-radius:15px;background:#0d292b}
+.xp-telegram-otp-panel .xp-auth-field{margin:0}
+.xp-telegram-otp-panel .xp-auth-field>span{font-size:10px;letter-spacing:1px;color:#a8c9c5}
+.xp-telegram-otp-input{text-align:center!important;letter-spacing:10px!important;font-size:24px!important;font-weight:850!important}
+.xp-telegram-otp-panel>small{color:#91aaa7;font-size:11px;line-height:1.45}
+.xp-telegram-cancel{justify-self:center;border:0;background:transparent;color:#91a7bf;padding:8px 12px;font-size:12px;font-weight:700}
+.xp-telegram-secure-note{display:flex;align-items:center;justify-content:center;gap:8px;color:#7189a2;font-size:10px;text-align:center;padding-top:2px}
+.xp-telegram-secure-note span{color:#56bce9;font-size:15px}
+@media(max-width:380px){.xp-telegram-progress{padding:11px 9px;gap:5px}.xp-telegram-progress b{font-size:10px}.xp-telegram-stage-intro{font-size:13px!important}}
