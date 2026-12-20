@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { supabaseAdmin } from "../_lib/supabase.js";
-import { json, method, originAllowed, limited, requestIp, hash, tokenHex, normalizePhone, serviceSecret } from "../_lib/telegram.js";
+import { supabaseAdmin } from "../../../api/_lib/supabase.js";
+import { json, method, originAllowed, limited, requestIp, hash, tokenHex, normalizePhone, phoneDigits, serviceSecret, telegram } from "../../../api/_lib/telegram.js";
 import { randomUUID } from "node:crypto";
 
 export default async function handler(req:VercelRequest,res:VercelResponse){
@@ -12,12 +12,18 @@ export default async function handler(req:VercelRequest,res:VercelResponse){
     const verificationMethod=String(req.body?.verificationMethod||"email");
     const phone=verificationMethod==="telegram"?normalizePhone(String(req.body?.phone||"")):"";
     if(typeof fullName!=="string"||fullName.trim().length<2||fullName.trim().length>80||typeof password!=="string"||password.length<6)return json(res,400,{error:"Enter a valid name and password (minimum 6 characters)."});
-    if(verificationMethod==="email"&&(!suppliedEmail||!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(suppliedEmail)))return json(res,400,{error:"Enter a valid email address."});
-    const email=verificationMethod==="telegram"?"telegram-"+phone.replace(/\\D/g,"")+"@accounts.easepay.invalid":suppliedEmail;
+    if(verificationMethod==="email"&&(!suppliedEmail||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(suppliedEmail)))return json(res,400,{error:"Enter a valid email address."});
+    const email=verificationMethod==="telegram"?"telegram-"+phoneDigits(phone)+"@accounts.easepay.invalid":suppliedEmail;
     if(!["email","telegram"].includes(verificationMethod))return json(res,400,{error:"Choose email or Telegram verification."});
     if(verificationMethod==="telegram"&&!phone)return json(res,400,{error:"Enter a valid phone number with country code."});
     if(verificationMethod==="telegram"&&(!process.env.TELEGRAM_BOT_TOKEN||!process.env.TELEGRAM_BOT_USERNAME||!process.env.TELEGRAM_WEBHOOK_SECRET||!serviceSecret()))return json(res,503,{error:"Telegram verification is not configured."});
     const ip=requestIp(req);if(!(await limited("registration:"+ip,5,3600)))return json(res,429,{error:"Too many registration attempts. Try again later."});
+    if(verificationMethod==="telegram"){
+      const webhookSecret=process.env.TELEGRAM_WEBHOOK_SECRET!;
+      const webhookUrl=(process.env.TELEGRAM_WEBHOOK_URL||"https://easepay.shop/api/telegram/webhook").trim();
+      if(!/^https:\/\//i.test(webhookUrl))return json(res,503,{error:"Telegram webhook URL must use HTTPS."});
+      await telegram("setWebhook",{url:webhookUrl,secret_token:webhookSecret,allowed_updates:["message"],drop_pending_updates:false});
+    }
     const admin=supabaseAdmin(),token=tokenHex(),ref=String(referralCode||"").trim().toUpperCase();
     const {data:userData,error:userError}=await admin.auth.admin.createUser({email:email.trim().toLowerCase(),password,email_confirm:false,user_metadata:{full_name:fullName.trim(),name:fullName.trim(),referral_code:ref,registration_payment_required:true,registration_verification_method:verificationMethod}});
     if(userError)return json(res,400,{error:userError.message});
