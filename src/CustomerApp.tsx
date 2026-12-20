@@ -25,6 +25,7 @@ const nav: {name:Section; icon:any}[] = [{name:"Overview",icon:Home},{name:"Tran
 export default function CustomerApp() {
   const [section,setSection] = useState<Section>(()=>sectionFromPath(window.location.pathname));
   const [authReady,setAuthReady]=useState(false);
+  const [registrationAccess,setRegistrationAccess]=useState<"checking"|"allowed"|"blocked">("checking");
   const [authUser,setAuthUser]=useState<{id:string;email?:string;metadata?:any}|null>(null);
   const [customerPublicId,setCustomerPublicId]=useState<string>("");
   const [customerPublicIdLoading,setCustomerPublicIdLoading]=useState(false);
@@ -42,6 +43,7 @@ export default function CustomerApp() {
   const [setupError,setSetupError]=useState("");
   const [subscriptionRequestId,setSubscriptionRequestId]=useState("");
   useEffect(()=>{supabase.auth.getSession().then(({data})=>{setAuthUser(data.session?.user?{id:data.session.user.id,email:data.session.user.email,metadata:data.session.user.user_metadata}:null);setAuthReady(true)});const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,session)=>setAuthUser(session?.user?{id:session.user.id,email:session.user.email,metadata:session.user.user_metadata}:null));return()=>subscription.unsubscribe()},[]);
+  useEffect(()=>{let active=true;if(!authReady){setRegistrationAccess("checking");return;}if(!authUser?.id){setRegistrationAccess("allowed");return;}setRegistrationAccess("checking");(async()=>{try{const {data,error}=await supabase.from("registration_fee_requests").select("status").eq("user_id",authUser.id).maybeSingle();if(error)throw error;if(!active)return;if(data&&data.status!=="approved"){setRegistrationAccess("blocked");await supabase.auth.signOut({scope:"local"});if(active)window.location.replace("/signup?resume=1");return;}setRegistrationAccess("allowed");}catch(error){console.error("registration access check failed",error);if(active){setRegistrationAccess("blocked");await supabase.auth.signOut({scope:"local"});window.location.replace("/signup?resume=1");}}})();return()=>{active=false;}},[authReady,authUser?.id]);
   useEffect(()=>{let active=true;if(!authUser?.id){setCustomerPublicId("");return;}setCustomerPublicIdLoading(true);supabase.from("customer_public_ids").select("customer_code").eq("user_id",authUser.id).maybeSingle().then(({data,error})=>{if(!active)return;setCustomerPublicId(!error&&data?.customer_code?data.customer_code:"");setCustomerPublicIdLoading(false);});return()=>{active=false;}},[authUser?.id]);
   const [balanceVisible,setBalanceVisible] = useState(true);
   const [passwordCurrent,setPasswordCurrent]=useState("");
@@ -136,8 +138,9 @@ export default function CustomerApp() {
   const receivedMoney=walletTransactions.filter(t=>t.kind==="Credit").reduce((a,t)=>a+t.amount,0);
   const debitedMoney=walletTransactions.filter(t=>t.kind==="Debit").reduce((a,t)=>a+t.amount,0);
   
-  if(!authReady)return <div className="xp-auth-loading">Loading secure EasePay portal…</div>;
+  if(!authReady||registrationAccess==="checking")return <div className="xp-auth-loading">Checking registration payment status…</div>;
   if(!authUser)return <CustomerAuth/>;
+  if(registrationAccess!=="allowed")return <div className="xp-auth-loading">Redirecting to complete registration…</div>;
   if(!(authUser.metadata?.full_name||authUser.metadata?.name))return <CustomerSetup name={setupName} setName={setSetupName} busy={setupBusy} error={setupError} submit={async(e:any)=>{e.preventDefault();setSetupBusy(true);setSetupError("");const {data,error}=await supabase.auth.updateUser({data:{full_name:setupName.trim(),name:setupName.trim()}});if(error)setSetupError(error.message);else setAuthUser({id:authUser.id,email:authUser.email,metadata:data.user.user_metadata});setSetupBusy(false);}}/>;
   const gamingFundMatch=window.location.pathname.match(/^\/customer\/gaming-fund\/(starter|business|premium)$/);if(gamingFundMatch)return <GamingFundPage planKey={gamingFundMatch[1] as "starter"|"business"|"premium"} onBack={()=>{window.history.pushState({},"","/customer/dashboard");window.dispatchEvent(new PopStateEvent("popstate"));}} onBankList={()=>{window.history.pushState({},"","/banklist");window.dispatchEvent(new PopStateEvent("popstate"));}}/>;
   return <div className="xp-shell">
