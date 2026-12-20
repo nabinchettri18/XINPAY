@@ -1,7 +1,7 @@
 import type {VercelRequest,VercelResponse} from "@vercel/node";
-import {supabaseAdmin} from "../_lib/supabase.js";
+import {supabaseAdmin} from "../../_lib/supabase.js";
 import {createClient} from "@supabase/supabase-js";
-import {telegram} from "../_lib/telegram.js";
+import {telegram} from "../../_lib/telegram.js";
 const out=(res:VercelResponse,status:number,body:any)=>res.status(status).setHeader("Cache-Control","no-store").json(body);
 export default async function handler(req:VercelRequest,res:VercelResponse){
  if(req.method!=="POST")return out(res,405,{error:"Method not allowed"});
