@@ -20,9 +20,9 @@ export default async function handler(req:VercelRequest,res:VercelResponse){
    if(!url||!anonKey)return json(res,503,{error:"Login verification is temporarily unavailable."});
    const {createClient}=await import("@supabase/supabase-js");
    const authClient=createClient(url,anonKey,{auth:{persistSession:false,autoRefreshToken:false}});
-   const {error:passwordError}=await authClient.auth.signInWithPassword({email:userResult.user.email,password});
-   await authClient.auth.signOut();
-   if(passwordError)return json(res,401,{error:"Mobile number or password is incorrect."});
+   const {data:loginData,error:passwordError}=await authClient.auth.signInWithPassword({email:userResult.user.email,password});
+   if(passwordError||!loginData.session)return json(res,401,{error:"Mobile number or password is incorrect."});
+   return json(res,200,{authenticated:true,session:{access_token:loginData.session.access_token,refresh_token:loginData.session.refresh_token}});
   }
   const id=randomUUID(),token=tokenHex(),username=String(process.env.TELEGRAM_BOT_USERNAME).replace(/^@/,"").trim();
   const {error:insertError}=await db.from("telegram_phone_verifications").insert({id,customer_id:matches[0].user_id,phone_e164:phone,link_token_hash:hash(token),status:"pending_link",link_expires_at:new Date(Date.now()+10*60*1000).toISOString()});
