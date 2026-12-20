@@ -4,10 +4,10 @@ import { json,method,originAllowed,limited,requestIp,hash,tokenHex,normalizePhon
 import { randomUUID } from "node:crypto";
 export default async function handler(req:VercelRequest,res:VercelResponse){
  if(!method(req,res,"POST"))return;if(!originAllowed(req))return json(res,403,{error:"Origin not allowed"});
- if(!process.env.TELEGRAM_BOT_TOKEN||!process.env.TELEGRAM_BOT_USERNAME||!process.env.TELEGRAM_WEBHOOK_SECRET||!serviceSecret())return json(res,503,{error:"Telegram login is not configured."});
  try{
   const phone=normalizePhone(String(req.body?.phone||""));if(!phone)return json(res,400,{error:"Enter a valid phone number with country code."});
   const resetMode=req.body?.resetMode===true,password=String(req.body?.password||"");
+  if(resetMode&&(!process.env.TELEGRAM_BOT_TOKEN||!process.env.TELEGRAM_BOT_USERNAME||!process.env.TELEGRAM_WEBHOOK_SECRET||!serviceSecret()))return json(res,503,{error:"Telegram password reset is not configured."});
   if(!resetMode&&password.length<6)return json(res,400,{error:"Enter your account password."});
   const ip=requestIp(req);if(!(await limited("telegram-login-start:"+ip,5,600)))return json(res,429,{error:"Too many login attempts. Try again later."});
   const db=supabaseAdmin(),{data:matches,error}=await db.from("registration_fee_requests").select("user_id").eq("verified_phone",phone).eq("status","approved").limit(2);
