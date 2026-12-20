@@ -307,8 +307,8 @@ function CustomerAuth(){
     const resume=await fetch("/api/registration/resume",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({phone:registrationPhone,password}),cache:"no-store"});
     const resumed=await resume.json().catch(()=>({}));
     if(resume.ok){
-     if(resumed.stage==="approved"){setMode("signin");setMessageTone("success");setMessage("Your registration fee is already approved. Sign in with your mobile number and password.");window.history.replaceState({},"","/login");return;}
-     if(resumed.stage==="review"){setReg({requestId:resumed.requestId||"",token:resumed.token||""});setStage("review");return;}
+     if(resumed.stage==="approved"){setMode("signin");setLoginMethod("telegram");setLoginPhone(registrationPhone);setMessageTone("success");setMessage("Your registration fee is already approved. Sign in with your mobile number and password.");window.history.replaceState({},"","/login");return;}
+     if(resumed.stage==="review"){setReg({requestId:resumed.requestId,token:""});setUtr(resumed.utr||"");setStage("review");return;}
      if(resumed.stage==="payment"){setReg({requestId:resumed.requestId,token:resumed.token});setFullName(resumed.fullName||fullName);setReferralCode(resumed.referralCode||referralCode);setStage("payment");return;}
     }else if(resume.status!==404){throw new Error(resumed.error||"Could not resume your pending registration.");}
    }
