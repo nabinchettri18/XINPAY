@@ -1,6 +1,7 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import registrationApprove from "../server/api-handlers/registration/approve.js";
 import registrationStart from "../server/api-handlers/registration/start.js";
+import registrationResume from "../server/api-handlers/registration/resume.js";
 import registrationSubmit from "../server/api-handlers/registration/submit.js";
 import registrationTelegramStatus from "../server/api-handlers/registration/telegram/status.js";
 import registrationTelegramVerify from "../server/api-handlers/registration/telegram/verify.js";
@@ -17,6 +18,7 @@ import telegramPaymentNotify from "../server/api-handlers/telegram/payment-notif
 const routes: Record<string, (req: VercelRequest, res: VercelResponse) => unknown> = {
   "registration/approve": registrationApprove,
   "registration/start": registrationStart,
+  "registration/resume": registrationResume,
   "registration/submit": registrationSubmit,
   "registration/telegram/status": registrationTelegramStatus,
   "registration/telegram/verify": registrationTelegramVerify,
