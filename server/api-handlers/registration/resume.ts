@@ -22,7 +22,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     const db = supabaseAdmin();
     const { data: request, error: requestError } = await db.from("registration_fee_requests")
-      .select("user_id,status,verification_method,verified_phone,full_name,referral_code")
+      .select("user_id,status,verification_method,verified_phone,full_name,referral_code,utr")
       .eq("user_id", auth.user.id).maybeSingle();
     if (requestError) throw requestError;
     if (!request || request.verification_method !== "telegram" || request.verified_phone !== phone) {
@@ -30,7 +30,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     }
 
     if (request.status === "approved") return json(res, 200, { stage: "approved", status: request.status });
-    if (request.status === "submitted") return json(res, 200, { stage: "review", status: request.status });
+    if (request.status === "submitted") return json(res, 200, { stage: "review", status: request.status, requestId: auth.user.id, utr: request.utr || "" });
 
     if (!["awaiting_payment", "rejected"].includes(request.status)) {
       return json(res, 409, { error: "This registration is not available to resume. Contact EASEPAY support." });
