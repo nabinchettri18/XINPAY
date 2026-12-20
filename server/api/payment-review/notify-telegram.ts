@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { createClient } from "@supabase/supabase-js";
-import { supabaseAdmin } from "../../_lib/supabase.js";
-import { telegram } from "../../_lib/telegram.js";
+import { supabaseAdmin } from "../_lib/supabase.js";
+import { telegram } from "../_lib/telegram.js";
 
 const out = (res: VercelResponse, status: number, body: unknown) => res.status(status).setHeader("Cache-Control", "no-store").json(body);
 
