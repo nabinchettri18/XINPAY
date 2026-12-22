@@ -2699,3 +2699,11 @@
  .xp-telegram-gate-action{min-height:50px;font-size:14px}
 }
 @media(max-height:650px){.xp-telegram-gate{align-items:start}.xp-telegram-gate-card{margin:auto 0}}
+
+
+/* Indian mobile input with a fixed country prefix */
+.xp-telegram-phone-input{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;box-sizing:border-box;padding:0 14px;border:1px solid #d7e0ea;border-radius:10px;background:#fff;color:#172238}
+.xp-telegram-phone-input:focus-within{border-color:#5278a5;box-shadow:0 0 0 3px rgba(49,95,145,.12)}
+.xp-telegram-phone-input>span{flex:0 0 auto;color:#344256;font-size:15px;font-weight:700}
+.xp-telegram-phone-input input{flex:1;min-width:0;min-height:46px;padding:0;border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;color:#172238;font:inherit;font-size:16px}
+.xp-telegram-phone-input input::placeholder{color:#9aa7b6}
